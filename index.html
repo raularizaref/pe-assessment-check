@@ -646,6 +646,111 @@ button.lv>em{min-height:2.1em;display:flex;align-items:center;justify-content:ce
 .offr input{accent-color:var(--focus);margin:0;width:18px;height:18px;flex:none}
 .offh{margin:16px 0 4px}.offgb{margin-top:-4px}.offit{white-space:nowrap}
 .curpick{margin:4px 0 14px}.curpick .seg{max-width:520px;flex-wrap:wrap}.curpick .seg button{flex:1 1 auto;padding:4px 12px}.curhint{margin:-4px 0 4px}
+
+/* Assess, redesigned. Five text sizes (12, 14, 16, 20, 24), spaces in steps of 8 (4 inside small parts), targets of 44 px and up */
+.as2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;font-size:16px}
+.as2>*{margin:0}
+.as2 .sr-only{position:absolute}
+.chev{flex:none;transition:transform .15s}[aria-expanded="true"]>.chev,[aria-expanded="true"]>span>.chev{transform:rotate(180deg)}
+.asbar{display:flex;align-items:flex-end;gap:8px}
+.asbar .toolbar{flex:1 1 auto;margin:0;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.asctx{display:none}
+.as2 .btn,.as2 .btn.small{min-height:44px;font-size:14px;padding:8px 16px}
+.as2 .btn.astools{height:46px;white-space:nowrap;gap:8px}
+.as2 .field>span,.aslabel{font-size:12px;letter-spacing:.04em;text-transform:none;font-weight:700;color:var(--muted)}
+.asmeta{font-size:14px;color:var(--muted);font-weight:400;margin:0}
+.as2 .hint,.as2 .poinote,.as2 .cyclehint{font-size:14px}.as2 .poinote{margin:0}
+.aspanel{display:grid;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.aspanel>*{margin:0}.as2 .smentry,.as2 .ttbar{margin:0;gap:8px 16px}
+.aspanel .u2band{border-radius:8px;border-left:0;padding:8px 16px;gap:4px 16px}.as2 .u2tag{font-size:14px}.as2 .u2wk,.as2 .u2now{font-size:14px}
+.as2 .finrow{margin:0;padding:8px 16px;font-size:14px}.as2 .offask{justify-content:flex-start;text-align:left}.as2 .u2now{margin-left:0}.as2 .dot{font-size:14px}.as2 .srow .prev .dot{font-size:12px}.as2 .empty h3{font-size:24px}.as2 .empty{font-size:16px}.aspanel .offask .btn{border-color:var(--line)}
+.aspanel .finrow{padding:0;border:0}
+.as2 .modebar{margin:0}
+/* A quiet switch for the way of marking: the strong colour is kept for the marks */
+.as2 .seg.asmode,.as2 .gtools .seg{flex:0 1 480px;gap:4px;padding:4px;border-radius:12px;background:var(--surface-2)}
+.as2 .seg.asmode button,.as2 .gtools .seg button{border:0;background:transparent;border-radius:8px;min-height:44px;font-size:14px;padding:0 8px;line-height:1.2;color:var(--muted)}
+.as2 .seg.asmode button[aria-pressed="true"],.as2 .gtools .seg button[aria-pressed="true"]{background:var(--raised);color:var(--ink);box-shadow:0 1px 2px oklch(27.2% .079 265.5 / .18)}
+.aswhat{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.astabs{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.astabs button{flex:none;min-width:44px;display:inline-grid;place-items:center start;min-height:44px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-size:14px;cursor:pointer;white-space:nowrap}
+.astabs button>span,.astabs button::after{grid-area:1/1}.astabs button::after{content:attr(data-text);font-weight:700;visibility:hidden}
+.astabs button[aria-pressed="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--tape)}
+.as2 .chips{gap:8px;padding:4px 2px;scrollbar-width:none}
+.as2 .chip,.as2 .grp-sc .chip,.as2 .focuspick .chip{font-size:14px;min-height:44px;padding:8px 16px;border:1px solid var(--field-line);border-radius:999px}
+.as2 .chip .done{font-size:12px;margin-left:8px;opacity:1;font-weight:400}
+.as2 .chip[aria-pressed="true"]{border-color:transparent}
+.as2 .groups{gap:8px;margin:0}.as2 .glabel{font-size:12px;letter-spacing:.04em;text-transform:none;padding-top:16px}
+.as2 .ladrow{gap:4px}.as2 .seg.lad button{font-size:14px}.as2 .seg.lad button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.as2 .gpnote{margin:0;font-size:14px;color:var(--ink);max-width:70ch}
+.asdesc{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:4px 0;border:0;background:none;text-align:left;font-size:14px;color:var(--muted);cursor:pointer;line-height:1.35}
+.asd{min-width:0}.asdm{display:inline-flex;align-items:center;gap:4px;flex:none;color:var(--ink);font-weight:700}
+.as2 .legend-grid{margin:0}.as2 .legend-grid div{padding:8px 16px}
+.as2 .stickybar{padding-block:8px;gap:8px 16px;margin:0;border:0;position:sticky;box-shadow:-4px 0 0 var(--bg),4px 0 0 var(--bg)}
+.as2 .sb-label{font-size:20px;line-height:1.1}.as2 .sb-count,.as2 .sb-count b{font-size:14px}
+.as2 .sb-toggle{min-height:44px;font-size:14px;padding:8px 16px;border-width:1px;border-color:var(--field-line)}
+.as2 .sb-find{flex:1 1 160px;max-width:280px}.as2 .finrow .btn{gap:4px}
+.asprog{flex:1 1 100%;display:flex;height:4px;border-radius:2px;overflow:hidden;background:var(--line)}.asprog span{height:100%}
+.as2 .filterempty:not([hidden]){margin:0}
+.as2 .roster{gap:8px;margin:-8px 0 0}
+.as2 .srow{padding:8px 16px;gap:8px 16px;border-width:1px;border-radius:12px;min-height:72px}
+.as2 .srow .nm{font-size:16px}.as2 .srow .prev{font-size:14px}.as2 .srow .prev:empty{display:none}
+.as2 .lvbtns{gap:8px}
+.as2 .lv{border-width:1px;height:56px;width:80px;border-radius:8px}
+.as2 .lv:not(.on){border-color:var(--field-line)}
+.as2 .lv{gap:8px}.as2 .lv b,.as2 .lv em{text-box:trim-both cap alphabetic}
+.as2 .srow .who{padding-left:0}
+html:not(:lang(fr)) .as2 .lv em{display:block;min-height:0}
+.as2 .lv b{font-size:24px}.as2 .lv em{font-size:12px;margin-top:0;letter-spacing:-.01em}.as2 .lv:not(.on) em{color:var(--muted)}
+.as2 .lv.ysm b{font-size:16px;text-transform:none;letter-spacing:0;font-family:var(--f-body);font-weight:700}
+.as2 .mini{height:56px;min-width:64px;border:0;font-size:14px;border-radius:8px}.as2 .mini.on{background:var(--abs)}.as2 .mini.has{color:var(--ink);background:var(--surface-2)}
+.as2 .noteline input{min-height:44px}.as2 .sbtn{min-height:44px}.as2 .splitname{font-size:14px}
+.asfill{display:flex;justify-content:flex-end}.as2 .fill{gap:8px;font-size:14px}.as2 .fill select{min-height:44px;height:44px;width:auto}
+.as2 .tally{margin:0}.as2 .gtools{margin:0;gap:8px 16px}.as2 .qgrid thead th{font-size:12px}.as2 .gnm{font-size:16px}
+.as2 .qgrid th,.as2 .qgrid td{padding:4px}.as2 .qc{height:48px;font-size:20px}.as2 .mini.gabs{height:48px;min-width:48px;font-size:14px}
+.as2 .adcard{margin:0;padding:8px 16px;gap:16px;border-radius:12px}
+.adfold{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.adfold .asctxt{display:grid}.adfold b{font-size:16px}.adfold .asmeta{display:flex;flex-wrap:wrap;gap:0 16px}
+.as2 .adstu{gap:16px;padding-block:16px 8px;border-top-width:1px}.as2 .adhead .nm{font-size:20px}.as2 .adhead .prev,.as2 .adgl .prev,.as2 .addesc{font-size:14px}
+.as2 .adcard .mini{height:44px;min-width:44px;border:1px solid var(--field-line);padding:0 12px}.as2 .adcard .mini.on{border-color:var(--abs)}
+.as2 .adsec{font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink)}.as2 .adtabs button{font-size:14px;line-height:1.2;padding:8px}.as2 .adtabs small{font-size:12px}
+.as2 .adtabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.as2 .adtrack{gap:16px}.as2 .adtrack input{min-height:44px}.as2 .adgoals{gap:16px}.as2 .adgoals li{padding-top:16px;gap:8px 16px}.as2 .adbtnrow,.as2 .adsteps,.as2 .adsup{gap:8px}.as2 .adsteps .sbtn{font-size:14px;border-width:1px}
+.as2 .restcls{font-size:16px;margin:0}.as2 .ttbar small{font-size:12px}
+.as2 .offcard{margin:0;padding:16px}.as2 .offcard .eyebrow{font-size:12px}.as2 .offcard h3{font-size:24px;margin:0}
+@media (min-width:641px){
+  .brand h1{font-size:24px}.brandtext{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}.brandtext h1{grid-column:1/-1}.brand small,.sync{font-size:12px}
+  .langseg{padding:0}.langseg button{min-height:44px}nav.tabs{padding-bottom:4px}nav.tabs button{min-height:44px;font-size:16px;padding:4px 16px}
+}
+@media (max-width:899px){.as2 .lv.ysm{min-width:96px;padding:0 8px}.asbar .toolbar{grid-template-columns:1fr 1.2fr .9fr}.as2 .toolbar select{padding-inline:8px}.as2 .btn.astools{padding-inline:12px}.astools .chev{display:none}}
+html:lang(fr) .as2 .lv em{font-family:var(--f-display);font-weight:600;letter-spacing:-.03em;padding:0;max-width:100%}
+@media (max-width:640px){
+  .as2{gap:8px}.wrap:has(>.as2){padding-top:8px}
+  .asbar{align-items:stretch;gap:8px;flex-wrap:wrap}
+  .asctx{display:flex;flex:1 1 0;min-width:0;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:4px 0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer}
+  .asctxt{display:grid;min-width:0}.asctxt b{font-size:20px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .asctx .asmeta{line-height:1.3;display:flex;gap:4px;white-space:nowrap;min-width:0}.asu{overflow:hidden;text-overflow:ellipsis;min-width:0}.asday{flex:none}
+  .asbar .toolbar{display:none;order:3;flex:1 1 100%;grid-template-columns:minmax(0,1fr)}.asbar .toolbar.open{display:grid}
+  .as2 .btn.astools{height:44px;align-self:center;padding:8px 12px}
+  .as2 .seg.asmode{flex:1 1 100%;gap:0}.as2 .seg.asmode button{flex:1 1 auto;padding:0 4px}.astools .chev{display:none}
+  .astabs{gap:16px;justify-content:space-between}
+  .as2 .chips{margin-inline:-16px;padding-inline:16px;mask:linear-gradient(90deg,transparent,black 12px calc(100% - 24px),transparent)}
+  .as2 .chip{padding-inline:12px}
+  .asd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}.asdesc[aria-expanded="true"] .asd{display:block}
+  /* The find box is a 44 px button until it is used */
+  .as2 .stickybar{flex-wrap:wrap;gap:8px}.as2 .sb-label{flex:1 1 60%;font-size:16px}.as2 .sb-count{flex:none}
+  .as2 .sb-find{order:4;flex:1 1 110px;max-width:none;margin:0}.as2 .sb-find input{padding-inline:12px 4px}.as2 .sb-toggle{padding-inline:12px}.as2 .sb-toggle{order:5;flex:none}.asprog{order:6}
+  .as2 .srow{padding:8px 12px}
+  .as2 .legend-grid{grid-template-columns:minmax(0,1fr)}
+  .as2>.ttbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.as2>.ttbar>*{flex:none}.as2>.ttbar .ttwhen{display:none}.as2>.ttbar .btn{padding-inline:12px}.as2>.ttbar .tape{order:-1}
+}
+@media (max-width:440px){.as2 .srow:has(> .lvbtns){gap:8px 4px}.as2 .srow>.lvbtns>.mini{height:44px;min-width:0}.as2 .lv{width:auto}}
+@media (max-width:370px){.as2 .lv em{letter-spacing:-.03em}}
+/* The top bar on a phone: the title on one line, and tabs big enough to tap */
+@media (max-width:640px){
+  .top .wrap.hdr{padding-block:8px;align-items:center}.brand h1{font-size:14px;line-height:1.3;white-space:nowrap}.brandtext{gap:4px}.brandtext>small{display:none!important}.sync{font-size:12px}
+  .langseg{padding:0}.langseg button{min-height:44px;min-width:40px;padding:4px 8px;font-size:12px}
+  nav.tabs{flex:1 1 100%;gap:0 4px;padding-bottom:4px}nav.tabs button{min-height:44px;font-size:14px;padding:4px 0;letter-spacing:0;white-space:normal;line-height:1.1}
+}
 </style>
 
 <header class="top">
@@ -2052,26 +2157,38 @@ function emptyState(){
 /* Shown when a class's grade has no units yet: assessment needs a unit, behavior and attendance do not */
 function noUnitsCard(c){const g=gradeName(c.grade);
   return `<div class="empty"><span class="eyebrow">${esc(g)}</span><h3>No ${esc(g)} units yet</h3><p>Marks are recorded against a unit's success criteria, so ${esc(g)} needs a unit first. Make one in the Units tab. You can still record behavior and attendance in the Behavior tab.</p><div class="row-actions">${acct&&acct!=='local'?`<button class="btn primary" data-act="ufNewFor" data-g="${+c.grade}">Create a ${esc(g)} unit</button>`:''}<button class="btn" data-act="goto" data-tab="behavior">Open Behavior</button></div></div>`}
-function rAssess(){const h=rAssess_x(),c=S.classes[ui.cls];if(!c||!UNIT[ui.unit]||!offDay(c,ui.date))return h;const i=h.indexOf('<!--off-->');return i<0?h:h.slice(0,i)+offCard(c)}
+/* Assess layout: one line for the class, unit and date; what to mark; then the students. Everything used once a lesson
+   sits behind Lesson tools, and the criterion's description and levels behind Details. AS remembers what is open. */
+const AS={ctx:false,tools:false,more:false,path:false};
+const icoChev='<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function asTop(c,u){
+  const off=!!offDay(c,ui.date), slots=ttSlots().length, fin=finNote(c), nx=u2Next(c,ui.unit), k=nx?finCount(c,ui.unit):null, finUp=!!nx&&(!!finOf(c,ui.unit)||(k.of>0&&k.n===k.of)), finNow=finUp&&!finOf(c,ui.unit);
+  const tools=`${smEntry(c)}${slots?'':ttBar(true)}${finUp?'':fin}${offBar(c)}${u2Banner(ui.date,ui.unit,c)}${poiNote(c)}`;
+  return `<div class="asbar"><button class="asctx" data-act="asOpen" data-k="ctx" aria-expanded="${AS.ctx}" aria-controls="as-ctx"><span class="asctxt"><b data-noi18n>${esc(c.name)}</b><span class="asmeta"><span class="asu">${esc(u.short||u.name)}</span><span class="asday">· ${esc(fmtDate(ui.date))}</span></span></span>${icoChev}</button>
+    <div class="toolbar${AS.ctx?' open':''}" id="as-ctx">
+      <label class="field"><span>Class</span><select id="as-class" data-ch="cls">${classOptions(ui.cls)}</select></label>
+      <label class="field"><span>Unit</span><select id="as-unit" data-ch="unit">${unitOptions(ui.unit,false,c)}</select></label>
+      <label class="field"><span>Date · ${weekLabel(ui.date,c)}</span><input type="date" id="as-date" data-ch="date" value="${ui.date}"></label>
+    </div>
+    <button class="btn astools" data-act="asOpen" data-k="tools" aria-expanded="${AS.tools}" aria-controls="as-tools"><span>Lesson tools</span>${icoChev}</button></div>
+  ${slots?ttBar(true):''}
+  ${AS.tools&&tools.trim()?`<section class="aspanel" id="as-tools" aria-label="Lesson tools">${tools}</section>`:''}${finUp&&!finNow&&!off?fin:''}`}
+/* Ready to finish the unit: offered under the list, once the marks are in */
+function asEnd(c){const nx=u2Next(c,ui.unit);if(!nx||finOf(c,ui.unit))return '';const k=finCount(c,ui.unit);return k.of>0&&k.n===k.of?finNote(c):''}
+function rAssess(){return `<div class="as2">${rAssess_o()}</div>`}
+function rAssess_o(){const h=rAssess_x(),c=S.classes[ui.cls];if(!c||!UNIT[ui.unit]||!offDay(c,ui.date))return h;const i=h.indexOf('<!--off-->');return i<0?h:h.slice(0,i)+offCard(c)}
 function rAssess_x(){
   const c=S.classes[ui.cls]; if(!c) return emptyState();
   if(!UNIT[ui.unit]) return `<h2 class="sr-only">Assess</h2><div class="toolbar"><label class="field"><span>Class</span><select id="as-class" data-ch="cls">${classOptions(ui.cls)}</select></label></div>${noUnitsCard(c)}`;
   const u=UNIT[ui.unit]; const allS=[...c.students].sort(byName), adS=allS.filter(s=>isAd(c,s.id)), studs=allS.filter(s=>!isAd(c,s.id)); const grid=ui.amode==='grid', focus=ui.amode==='focus';
   return `<h2 class="sr-only">Assess</h2>
-  <div class="toolbar">
-    <label class="field"><span>Class</span><select id="as-class" data-ch="cls">${classOptions(ui.cls)}</select></label>
-    <label class="field"><span>Unit</span><select id="as-unit" data-ch="unit">${unitOptions(ui.unit,false,c)}</select></label>
-    <label class="field"><span>Date · ${weekLabel(ui.date,c)}</span><input type="date" id="as-date" data-ch="date" value="${ui.date}"></label>
-  </div>
-  ${ttBar(true)}
-  ${smEntry(c)}
-  ${u2Banner(ui.date,ui.unit,c)}${finNote(c)}${poiNote(c)}${offBar(c)}<!--off-->
-  ${adCard(c,u,adS)}${studs.length?`${adS.length?'<h3 class="restcls">The rest of the class</h3>':''}<div class="modebar"><div class="seg" role="group" aria-label="How to assess"><button data-act="amode" data-v="one" aria-pressed="${!grid}">One at a time</button><button data-act="amode" data-v="grid" aria-pressed="${grid}">Quick grid</button><button data-act="amode" data-v="focus" aria-pressed="${focus}">${curOf(u)==='ib'?'LP &amp; ATL focus':'Focus list'}</button></div>    <span class="hint">${grid?'Every criterion in one pass. Tap a cell to cycle through the levels.':focus?(curOf(u)==='ib'?'Pick several Learner Profile and ATL items, then one tap per student.':'Pick several items from both lists, then one tap per student.'):'Big buttons, one criterion at a time.'}</span></div>`:''}${studs.length?(grid?assessGrid(c,u,studs):focus?assessFocus(c,u,studs):assessOne(c,u,studs)):adS.length?'':`<div class="empty"><h3>No students yet</h3><p>Add names to ${esc(c.name)} in the Classes tab.</p><button class="btn primary" data-act="goto" data-tab="classes">Open Classes</button></div>`}`;
+  ${asTop(c,u)}<!--off-->
+  ${adCard(c,u,adS)}${studs.length?`${adS.length?'<h3 class="restcls">The rest of the class</h3>':''}<div class="modebar"><div class="seg asmode" role="group" aria-label="How to assess"><button data-act="amode" data-v="one" aria-pressed="${!grid}">One at a time</button><button data-act="amode" data-v="grid" aria-pressed="${grid}">Quick grid</button><button data-act="amode" data-v="focus" aria-pressed="${focus}">${curOf(u)==='ib'?'LP &amp; ATL focus':'Focus list'}</button></div></div>`:''}${studs.length?(grid?assessGrid(c,u,studs):focus?assessFocus(c,u,studs):assessOne(c,u,studs)):adS.length?'':`<div class="empty"><h3>No students yet</h3><p>Add names to ${esc(c.name)} in the Classes tab.</p><button class="btn primary" data-act="goto" data-tab="classes">Open Classes</button></div>`}${asEnd(c)}`;
 }
-function stickyBar(label,done,total,absent){
+function stickyBar(label,done,total,absent,bar){
   return `<div class="stickybar"><span class="sb-label">${esc(label)}</span><span class="sb-count"><b>${done}</b>/${total} done${absent?` · ${absent} absent`:''}</span>
     <span class="sb-find"><input type="search" id="find" placeholder="Find a student" value="${esc(ui.find||'')}" aria-label="Find a student" autocomplete="off"></span>
-    <button class="sb-toggle" data-act="onlyOpen" aria-pressed="${!!ui.onlyOpen}">Unmarked only</button></div>
+    <button class="sb-toggle" data-act="onlyOpen" aria-pressed="${!!ui.onlyOpen}">Unmarked only</button>${bar!=null?`<div class="asprog" aria-hidden="true">${bar}</div>`:''}</div>
   <p class="filterempty" id="filterEmpty" hidden></p>`;
 }
 function assessOne(c,u,studs){
@@ -2091,34 +2208,30 @@ function assessOne(c,u,studs){
   const par=cr.par?u.crit.find(x=>x.id===cr.par)||cr:cr, path=[par.sp,par.ar].filter(x=>x&&x!==u.name).join(' · '), li=ladIdx(cr), cds=ses?.cd||{};
   const present=studs.length-absN, tot=studs.length||1;
   return `
-  <div class="groups">${G(u).map(g=>{
-    if(g.k!=='sc') return u.byKind[g.k].length?`<div class="grp grp-${g.k}"><span class="glabel">${g.name}</span><div class="chips" aria-label="${g.name}">${u.byKind[g.k].map(x=>chip(x,g.k)).join('')}</div></div>`:'';
-    return `<div class="grp grp-sc"><span class="glabel">${g.name}</span><div class="chips" aria-label="${g.name}">${u.crit.map(x=>x.subs.length?`<button class="chip sc" data-act="crit" data-crit="${x.subs[0].id}" aria-pressed="${par.id===x.id}">${esc(x.name)}<span class="done">${x.subs.length} specific skill${x.subs.length===1?'':'s'}</span></button>`:chip(x,'sc')).join('')}</div></div>
-    ${par.subs&&par.subs.length?`<div class="grp grp-sub"><span class="glabel">Specific skills</span><div class="chips" aria-label="Specific skills">${par.subs.map(x=>chip(x,'sub',x.s)).join('')}</div></div>`:''}
-    <div class="grp grp-gp"><span class="glabel">Game play · when applicable</span><div class="chips" aria-label="Game play situation">${chip(u.gp,'gp')}</div></div>`}).join('')}</div>
-  <div class="critcard crit-${cr.kind}${cr.gp?' crit-gp':''}">
-    <span class="eyebrow">${cr.gp?'Game play situation':esc(G(u).find(g=>g.k===cr.kind).name)} · ${esc(u.name)}${path?` · ${esc(path)}`:''}${isSC?`${u.key?` · Key concepts: ${esc(u.key)}`:''}${u.rel?` · Related: ${esc(u.rel)}`:''}${u.str?` · Strands: ${esc(u.str)}`:''}`:''}</span>
-    <h3>${esc(cr.name)}</h3><p>${esc(cr.desc)}</p>
-    ${isSC&&!rbl&&unitsCol?`<div><button class="btn small" data-act="rbOpen" data-id="${u.id}">+ Add a rubric for this unit</button></div>`:''}
+  <div class="aswhat">
+    <div class="astabs" role="group" aria-label="What to mark">${[...G(u).flatMap(g=>g.k==='sc'?[[g.short,!cr.gp&&isSC,u.crit[0]&&(u.crit[0].subs.length?u.crit[0].subs[0]:u.crit[0])],['Game play',!!cr.gp,u.gp]]:[[g.short,cr.kind===g.k,u.byKind[g.k][0]]])].filter(x=>x[2]).map(([n,on,it])=>`<button data-act="crit" data-crit="${on?cr.id:it.id}" aria-pressed="${on}" data-text="${esc(n)}"><span>${esc(n)}</span></button>`).join('')}</div>
+    ${cr.gp?'':`<div class="chips" role="group" aria-label="${isSC?'Big 3 success criteria':esc(G(u).find(g=>g.k===cr.kind).name)}">${isSC?u.crit.map(x=>x.subs.length?`<button class="chip sc" data-act="crit" data-crit="${x.subs[0].id}" aria-pressed="${par.id===x.id}">${esc(x.name)}</button>`:chip(x,'sc')).join(''):u.byKind[cr.kind].map(x=>chip(x,cr.kind)).join('')}</div>`}
+    ${isSC&&!cr.gp&&par.subs&&par.subs.length?`<div class="chips subs" role="group" aria-label="Specific skills">${par.subs.map(x=>chip(x,'sub',x.s)).join('')}</div>`:''}
     ${cr.gp?'<p class="gpnote"><b>Only when applicable.</b> Mark students only when today’s lesson included a game situation. Leave the rest blank: a blank never lowers a level.</p>':''}
-    ${li>=0?`<div class="ladrow"><span class="eyebrow">Distance or condition</span><div class="seg lad" role="group" aria-label="Distance or condition">${cr.lad.map((x,i)=>`<button data-act="lad" data-i="${i}" aria-pressed="${i===li}">${esc(x)}</button>`).join('')}</div><span class="hint">Each mark you give is saved with the distance or condition chosen here.</span></div>`:''}
-    ${ovDetails(u)}
-    <details class="legend"${rbl?` data-rbl="1"${ui.rbOpen!==false?' open':''}`:''}><summary>${isSC?(rbl?'Rubric':'Level guide'):'Yes · Sometimes · Maybe'}</summary>${rbl?`<p class="hint">Added by ${esc(creatorName(rb.by))}</p>`:''}<div class="legend-grid">${scale.map(l=>`<div style="background:var(--lv-${l.c.toLowerCase()}-soft)"><b><span class="dot ${l.c}">${l.k}</span> ${l.name}</b>${esc(l.desc)}</div>`).join('')}</div></details>
+    ${li>=0?`<div class="ladrow"><span class="aslabel">Distance or condition</span><div class="seg lad" role="group" aria-label="Distance or condition">${cr.lad.map((x,i)=>`<button data-act="lad" data-i="${i}" aria-pressed="${i===li}">${esc(x)}</button>`).join('')}</div></div>`:''}
+    <button class="asdesc" data-act="asOpen" data-k="more" aria-expanded="${AS.more}"><span class="asd">${esc(cr.desc)}</span><span class="asdm">${rbl?'Rubric':'Level guide'}${icoChev}</span></button>
+    ${AS.more?`<div class="aspanel">
+      ${isSC?`<p class="asmeta">${[path&&esc(path),u.key&&`Key concepts: ${esc(u.key)}`,u.rel&&`Related: ${esc(u.rel)}`,u.str&&`Strands: ${esc(u.str)}`].filter(Boolean).join(' · ')}</p>`:''}
+      ${rbl?`<p class="hint">Added by ${esc(creatorName(rb.by))}</p>`:''}<div class="legend-grid">${scale.map(l=>`<div style="background:var(--lv-${l.c.toLowerCase()}-soft)"><b><span class="dot ${l.c}">${l.k}</span> ${l.name}</b>${esc(l.desc)}</div>`).join('')}</div>
+      ${li>=0?'<p class="hint">Each mark you give is saved with the distance or condition chosen here.</p>':''}
+      ${isSC&&!rbl&&unitsCol?`<div><button class="btn small" data-act="rbOpen" data-id="${u.id}">+ Add a rubric for this unit</button></div>`:''}${ovDetails(u)}</div>`:''}
   </div>
-  <div class="tally">
-    <div class="bar" aria-hidden="true">${scale.map(x=>counts[x.k]?`<span style="width:${counts[x.k]/tot*100}%;background:var(--lv-${x.c.toLowerCase()})"></span>`:'').join('')}${absN?`<span style="width:${absN/tot*100}%;background:var(--abs)"></span>`:''}</div>
-    ${done<present?`<span class="fill">Fill the rest with <select id="fill-lv" data-ch="fillLv">${scale.map(l=>`<option value="${l.k}" ${fillSel===l.k?'selected':''}>${l.name}</option>`).join('')}</select><button class="btn small" data-act="fill">Fill</button></span>`:''}
-  </div>
-  ${stickyBar(cr.name,done,present,absN)}
+  ${stickyBar(cr.name,done,present,absN,scale.map(x=>counts[x.k]?`<span style="width:${counts[x.k]/tot*100}%;background:var(--lv-${x.c.toLowerCase()})"></span>`:'').join('')+(absN?`<span style="width:${absN/tot*100}%;background:var(--abs)"></span>`:''))}
   <ol class="roster">${studs.map(s=>{
     const v=valOf(s.id), ab=!v&&absOn(s.id); const p=prevLevel(c,s.id,ui.unit,ui.crit,ui.date); const note=notes[s.id]||''; const open=openNotes.has(s.id)||note;
     return `<li class="srow ${ab?'isabs':''}" data-name="${esc(s.name.toLowerCase())}" data-open="${v||ab?0:1}" data-lv="${ab?'A':v?(info(cr.kind,v)?.c||''):''}">
-      <div class="who"><span class="nm">${esc(s.name)}${v&&cds[s.id]?`<span class="cdtag" title="Distance or condition">${esc(cds[s.id])}</span>`:''}</span><span class="prev">${ab?'Absent this lesson':p?`Last time: ${dotHTML(cr.kind,p.lv,!isSC)} ${fmtDate(p.date)}${p.cd?`<span class="cdtag">${esc(p.cd)}</span>`:''}`:'No earlier mark for this one'}</span></div>
+      <div class="who"><span class="nm">${esc(s.name)}${v&&cds[s.id]?`<span class="cdtag" title="Distance or condition">${esc(cds[s.id])}</span>`:''}</span><span class="prev">${ab?'Absent this lesson':p?`Last time: ${dotHTML(cr.kind,p.lv,!isSC)} ${fmtDate(p.date)}${p.cd?`<span class="cdtag">${esc(p.cd)}</span>`:''}`:''}</span></div>
       <div class="lvbtns ${isSC?'':'ysmrow'} ${allowNotes()||note?'':'nonote'}">${scale.map(l=>`<button class="lv ${l.c} ${isSC?'':'ysm'} ${v===l.k?'on':''}" data-act="score" data-sid="${s.id}" data-lv="${l.k}" ${rbl&&rbl[l.k]?`title="${esc(rbl[l.k])}"`:''} aria-pressed="${v===l.k}" aria-label="${esc(s.name)}: ${l.name}">${isSC?`<b>${l.k}</b><em>${l.name}</em>`:`<b>${l.name}</b>`}</button>`).join('')}
         <button class="mini ${ab?'on':''}" data-act="absent" data-sid="${s.id}" aria-pressed="${ab}">Absent</button>
         ${allowNotes()||note?`<button class="mini ${note?'has':''}" data-act="note" data-sid="${s.id}" aria-expanded="${!!open}">Note</button>`:''}</div>
       ${open?`<div class="noteline"><label class="sr-only" for="note-${s.id}">Note for ${esc(s.name)}</label><input type="text" id="note-${s.id}" data-note="${s.id}" value="${esc(note)}" placeholder="Quick observation for ${esc(s.name)}" maxlength="240"></div>`:''}
-    </li>`}).join('')}</ol>`;
+    </li>`}).join('')}</ol>
+  ${done<present?`<div class="asfill"><span class="fill"><span>Fill the rest with</span> <select id="fill-lv" data-ch="fillLv" aria-label="Fill the rest with">${scale.map(l=>`<option value="${l.k}" ${fillSel===l.k?'selected':''}>${l.name}</option>`).join('')}</select><button class="btn" data-act="fill">Fill</button></span></div>`:''}`;
 }
 function focusSel(u){const f=(ui.focus||{})[u.id]||[];return f.filter(id=>{const it=critOf(u.id,id);return it&&it.kind!=='sc'})}
 function assessFocus(c,u,studs){
@@ -2625,8 +2738,9 @@ function adCard(c,u,studs){
       ${ab?'':`${tabBar}${body}
       <h4 class="adsec">Lesson tracker</h4><div class="adtrack">${AD_TRACK.map(([f,l,h])=>`<label class="field"><span>${l} · ${h}</span><input type="text" id="${f}-${s.id}" data-adnote="${s.id}" data-adf="${f}" value="${esc(note(f))}" maxlength="240"></label>`).join('')}</div>`}
     </div>`}).join('');
-  return `<section class="panel adcard" aria-label="Personalised pathway"><div class="adtitle"><h3>Personalised pathway</h3><span class="tag adtag">Own goals</span></div>
-    <p class="hint" style="margin:0">Mark what you saw: the step, from 1 Arriving to 4 Owning It, then the support needed. Leave the rest blank. Not counted in the class tallies or unit levels. Use the tabs in this box for the pathway; the tabs below it are for the rest of the class.</p>${rows}</section>`}
+  const cnt=[...rows.matchAll(/<span class="prev">([^<]*?(?:marked|Absent this lesson))<\/span>/g)].map(m=>m[1]);
+  return `<section class="panel adcard" aria-label="Personalised pathway"><button class="adfold" data-act="asOpen" data-k="path" aria-expanded="${AS.path}"><span class="asctxt"><b>Personalised pathway</b><span class="asmeta">${studs.map((s,i)=>`<span class="asu"><span data-noi18n>${esc(s.name)}</span> · <span>${cnt[i]||''}</span></span>`).join('')}</span></span>${icoChev}</button>${!AS.path?'</section>':`
+    <p class="hint" style="margin:0">Mark what you saw: the step, from 1 Arriving to 4 Owning It, then the support needed. Leave the rest blank. Not counted in the class tallies or unit levels. Use the tabs in this box for the pathway; the tabs below it are for the rest of the class.</p>${rows}</section>`}`}
 
 /* Classes: start or edit the pathway from the roster */
 let adDraft=null;
@@ -4074,6 +4188,7 @@ V.addEventListener('click',e=>{
     case 'pickStudent': ui.pgSid=b.dataset.sid; render(); break;
     case 'gbView': ui.gbView=b.dataset.v; render(); break;
     case 'amode': ui.amode=b.dataset.v; render(); break;
+    case 'asOpen':{const k=b.dataset.k;if(!Object.hasOwn(AS,k))break;AS[k]=!AS[k];pendingFocus=`[data-act="asOpen"][data-k="${k}"]`;render();break}
     case 'adScore':{
       const sid=b.dataset.sid, g=b.dataset.g, lv=b.dataset.lv; if(!ADK[lv]||!ADRX.test(g||'')||!isAd(c,sid)) break;
       if(isAbsent(c,ui.date,sid)) setAbsent(c,ui.date,sid,false);
@@ -4331,6 +4446,7 @@ FRN["Too many tries. Wait # seconds."]="Trop d’essais. Attendez # secondes.";Z
   "Opening the classes saved in this browser.":"正在打开此浏览器中保存的班级。",
   "Your classes are saved in this browser, on this device only. Download a backup file once a week: it’s your only copy if the browser’s data is cleared, and it moves your classes to another device.":"你的班级保存在此浏览器中，仅限此设备。每周下载一次备份文件：如果浏览器数据被清除，这是你唯一的副本；也可以用它把班级转到另一台设备。"});}
 {const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};add(FR,{"This browser is blocking storage.": "Ce navigateur bloque le stockage.", "Your classes will be lost when you close this tab. Allow site data or leave private browsing, or download a backup file.": "Vos classes seront perdues à la fermeture de cet onglet. Autorisez les données du site ou quittez la navigation privée, ou téléchargez une sauvegarde.", "Units can’t be opened right now. Reload the page to try again.": "Les unités ne peuvent pas être ouvertes pour le moment. Rechargez la page pour réessayer."});add(ZH,{"This browser is blocking storage.": "此浏览器禁止存储数据。", "Your classes will be lost when you close this tab. Allow site data or leave private browsing, or download a backup file.": "关闭此标签页后，你的班级将会丢失。请允许网站数据或退出无痕浏览，或下载备份文件。", "Units can’t be opened right now. Reload the page to try again.": "暂时无法打开单元。请重新加载页面再试。"})}
+{const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};add(FR,{"Lesson tools": "Outils du cours", "What to mark": "Quoi évaluer", "Focus list": "Liste ciblée", "One tap saves to:": "Une touche enregistre pour :", ". Use Split for a student who differs.": ". Utilisez Séparer pour un élève qui diffère.", "Split": "Séparer"});add(ZH,{"Lesson tools": "课堂工具", "What to mark": "评什么", "Focus list": "重点列表", "One tap saves to:": "点一次即保存到：", ". Use Split for a student who differs.": "。情况不同的学生请用“分开”。", "Split": "分开"})}
 {const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};add(FR,{"Include a one-line behavior summary": "Inclure un résumé du comportement en une ligne", "Sick": "Malade", "Health": "Santé", "Late, no PE kit or sick": "En retard, sans tenue d’ÉP ou malade", "In class on these days, with something to note.": "Présent en classe ces jours-là, avec une remarque.", "Include the dates for late, no PE kit and sick": "Inclure les dates des retards, des oublis de tenue d’ÉP et des jours de maladie", "One page with levels for each unit, a progress chart, PE attendance and your comment. Teacher notes, other behavior tags and the change log are never included. Edit each comment before you save.": "Une page avec les niveaux de chaque unité, un graphique des progrès, la présence en ÉP et votre commentaire. Les notes de l’enseignant, les autres étiquettes de comportement et l’historique ne sont jamais inclus. Relisez chaque commentaire avant d’enregistrer.", "One page per student with levels for each unit, a progress chart, PE attendance and your comment. Teacher notes, other behavior tags and the change log are never included. Edit each comment before you save.": "Une page par élève avec les niveaux de chaque unité, un graphique des progrès, la présence en ÉP et votre commentaire. Les notes de l’enseignant, les autres étiquettes de comportement et l’historique ne sont jamais inclus. Relisez chaque commentaire avant d’enregistrer."});add(ZH,{"Include a one-line behavior summary": "包括一行行为总结", "Sick": "生病", "Health": "健康", "Late, no PE kit or sick": "迟到、未带体育服或生病", "In class on these days, with something to note.": "这些天到课，但有需要记录的情况。", "Include the dates for late, no PE kit and sick": "包括迟到、未带体育服和生病的日期", "One page with levels for each unit, a progress chart, PE attendance and your comment. Teacher notes, other behavior tags and the change log are never included. Edit each comment before you save.": "一页报告，包含每个单元的水平、进展图、体育课出勤和您的评语。绝不包含教师备注、其他行为标签和更改记录。保存前请检查每条评语。", "One page per student with levels for each unit, a progress chart, PE attendance and your comment. Teacher notes, other behavior tags and the change log are never included. Edit each comment before you save.": "每位学生一页，包含每个单元的水平、进展图、体育课出勤和您的评语。绝不包含教师备注、其他行为标签和更改记录。保存前请检查每条评语。"})}
 const famLang=()=>LANGS.includes(ui.famLang)?ui.famLang:LANG;
 const I18N_SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','NOSCRIPT']);
