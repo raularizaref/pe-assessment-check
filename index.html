@@ -751,6 +751,22 @@ html:lang(fr) .as2 .lv em{font-family:var(--f-display);font-weight:600;letter-sp
   .langseg{padding:0}.langseg button{min-height:44px;min-width:40px;padding:4px 8px;font-size:12px}
   nav.tabs{flex:1 1 100%;gap:0 4px;padding-bottom:4px}nav.tabs button{min-height:44px;font-size:14px;padding:4px 0;letter-spacing:0;white-space:normal;line-height:1.1}
 }
+
+/* Behavior, in the same style as Assess */
+.bh2 .asbar .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bhlinks{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bhlink,.bh2 .bhlinks .offask .btn{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.bh2 .offask{margin:0}
+.bh2 .lv em{display:block!important;min-height:0!important;font-family:var(--f-display);font-weight:600!important;letter-spacing:0!important;white-space:nowrap;padding:0}
+html:lang(fr) .bh2 .lv em{display:flex!important;align-items:center;justify-content:center;min-height:25px!important;white-space:normal;text-box:normal}
+html:lang(fr) .bh2 .lv{gap:4px}
+.bhlinks .bhlink{text-align:left}.bhlinks .offask .btn{text-align:right!important}
+.bh2 .tagbox{gap:8px;padding:8px 0 0}.bh2 .tagrow{gap:8px}.bh2 .tagrow .eyebrow{font-size:12px;letter-spacing:.04em;text-transform:none;width:64px}
+.bh2 .tagchip{min-height:44px;font-size:14px;padding:8px 16px;border-width:1px;border-color:var(--field-line)}
+.bh2 .bhchart{margin-top:16px;padding:16px;border-radius:12px}.bh2 .bhchart h3{font-size:20px}.bh2 .bhchart .obs{font-size:14px!important}
+@media (max-width:640px){.bh2 .asbar .toolbar{grid-template-columns:minmax(0,1fr)}.bh2 .tagrow .eyebrow{width:100%}.bh2 .asfill .btn{width:100%}}
+@media (max-width:640px){.as2 .sb-label{flex:1 1 0}.as2 .stickybar::before{content:"";order:3;flex:1 1 100%;margin-top:-8px}}
+@media (max-width:440px){.bh2 .srow .prev .pn{display:none}}
 </style>
 
 <header class="top">
@@ -2159,7 +2175,7 @@ function noUnitsCard(c){const g=gradeName(c.grade);
   return `<div class="empty"><span class="eyebrow">${esc(g)}</span><h3>No ${esc(g)} units yet</h3><p>Marks are recorded against a unit's success criteria, so ${esc(g)} needs a unit first. Make one in the Units tab. You can still record behavior and attendance in the Behavior tab.</p><div class="row-actions">${acct&&acct!=='local'?`<button class="btn primary" data-act="ufNewFor" data-g="${+c.grade}">Create a ${esc(g)} unit</button>`:''}<button class="btn" data-act="goto" data-tab="behavior">Open Behavior</button></div></div>`}
 /* Assess layout: one line for the class, unit and date; what to mark; then the students. Everything used once a lesson
    sits behind Lesson tools, and the criterion's description and levels behind Details. AS remembers what is open. */
-const AS={ctx:false,tools:false,more:false,path:false};
+const AS={ctx:false,tools:false,more:false,path:false,scale:false};
 const icoChev='<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function asTop(c,u){
   const off=!!offDay(c,ui.date), slots=ttSlots().length, fin=finNote(c), nx=u2Next(c,ui.unit), k=nx?finCount(c,ui.unit):null, finUp=!!nx&&(!!finOf(c,ui.unit)||(k.of>0&&k.n===k.of)), finNow=finUp&&!finOf(c,ui.unit);
@@ -2292,7 +2308,8 @@ function assessGrid(c,u,studs){
   <div class="tablewrap qwrap"><table class="qgrid"><thead><tr><th>Student</th>${items.map(it=>`<th title="${esc(it.name)}: ${esc(it.desc)}">${esc(isSC&&!it.par?it.name:it.s)}</th>`).join('')}<th>Absent</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
-function rBehavior(){const h=rBehavior_x(),c=S.classes[ui.cls];if(!c||!offDay(c,ui.date))return h;const i=h.indexOf('<!--off-->');return i<0?h:h.slice(0,i)+offCard(c)}
+function rBehavior(){return `<div class="as2 bh2">${rBehavior_o()}</div>`}
+function rBehavior_o(){const h=rBehavior_x(),c=S.classes[ui.cls];if(!c||!offDay(c,ui.date))return h;const i=h.indexOf('<!--off-->');return i<0?h:h.slice(0,i)+offCard(c)}
 function rBehavior_x(){
   const c=S.classes[ui.cls]; if(!c) return emptyState();
   const studs=[...c.students].sort(byName); const day=behOf(c)[ui.date]||{};
@@ -2303,34 +2320,32 @@ function rBehavior_x(){
   const classObs=[];dates.forEach(d=>Object.entries(behOf(c)[d]).forEach(([sid,e])=>{if(typeof e.r==='number'&&c.students.some(s=>s.id===sid))classObs.push({date:d,n:e.r,lv:NUM2K[e.r],title:(c.students.find(s=>s.id===sid)?.name||'')+': '+BEHN[e.r].name})}));
   const prevDate=dates.filter(d=>d<ui.date).pop();
   return `
-  <h2 class="sec">Behavior</h2><p class="lede">One quick rating per student each lesson. Add tags when something stands out.</p>
-  <div class="toolbar">
-    <label class="field"><span>Class</span><select id="bh-class" data-ch="cls">${classOptions(ui.cls)}</select></label>
-    <label class="field"><span>Lesson date · ${weekLabel(ui.date,c)}</span><input type="date" id="bh-date" data-ch="date" value="${ui.date}"></label>
-  </div>
-  ${ttBar(false)}${offBar(c)}<!--off-->
-  <details class="legend critcard"><summary>Behavior scale</summary><div class="legend-grid">${BEH.map(b=>`<div style="background:var(--lv-${b.k.toLowerCase()}-soft)"><b><span class="dot ${b.k}">${b.n}</span> ${b.name}</b>${b.desc}</div>`).join('')}</div></details>
-  <div class="tally">
-    <div class="bar" aria-hidden="true">${[4,3,2,1].map(n=>counts[n]?`<span style="width:${counts[n]/tot*100}%;background:var(--lv-${NUM2K[n].toLowerCase()})"></span>`:'').join('')}${counts.A?`<span style="width:${counts.A/tot*100}%;background:var(--abs)"></span>`:''}</div>
-    ${done<present?`<button class="btn small" data-act="behFill">Mark the rest On track</button>`:''}
-  </div>
-  ${studs.length?stickyBar('Behavior · '+fmtDate(ui.date),done,present,counts.A):''}
+  <h2 class="sr-only">Behavior</h2>
+  <div class="asbar"><button class="asctx" data-act="asOpen" data-k="ctx" aria-expanded="${AS.ctx}" aria-controls="bh-ctx"><span class="asctxt"><b data-noi18n>${esc(c.name)}</b><span class="asmeta"><span class="asu">${weekLabel(ui.date,c)}</span><span class="asday">· ${esc(fmtDate(ui.date))}</span></span></span>${icoChev}</button>
+    <div class="toolbar${AS.ctx?' open':''}" id="bh-ctx">
+      <label class="field"><span>Class</span><select id="bh-class" data-ch="cls">${classOptions(ui.cls)}</select></label>
+      <label class="field"><span>Lesson date · ${weekLabel(ui.date,c)}</span><input type="date" id="bh-date" data-ch="date" value="${ui.date}"></label>
+    </div></div>
+  ${ttBar(false)}
+  <div class="bhlinks"><button class="bhlink" data-act="asOpen" data-k="scale" aria-expanded="${AS.scale}"><span>Behavior scale</span>${icoChev}</button>${offBar(c)}</div>
+  ${AS.scale?`<div class="aspanel"><p class="asmeta">One quick rating per student each lesson. Add tags when something stands out.</p><div class="legend-grid">${BEH.map(b=>`<div style="background:var(--lv-${b.k.toLowerCase()}-soft)"><b><span class="dot ${b.k}">${b.n}</span> ${b.name}</b>${b.desc}</div>`).join('')}</div></div>`:''}<!--off-->
+  ${studs.length?stickyBar('Behavior · '+fmtDate(ui.date),done,present,counts.A,[4,3,2,1].map(n=>counts[n]?`<span style="width:${counts[n]/tot*100}%;background:var(--lv-${NUM2K[n].toLowerCase()})"></span>`:'').join('')+(counts.A?`<span style="width:${counts.A/tot*100}%;background:var(--abs)"></span>`:'')):''}
   ${studs.length?`<ol class="roster">${studs.map(s=>{
     const e=day[s.id]||{r:null,t:[],n:''}; const ab=isAbsent(c,ui.date,s.id); const v=ab?'A':e.r; const tags=e.t||[]; const open=openBeh.has(s.id);
     const pe=prevDate&&behOf(c)[prevDate][s.id]; const prev=pe&&typeof pe.r==='number'?pe.r:null;
     return `<li class="srow ${ab?'isabs':''}" data-name="${esc(s.name.toLowerCase())}" data-open="${ab||typeof v==='number'?0:1}" data-lv="${v==='A'?'A':v?NUM2K[v]:''}">
-      <div class="who"><span class="nm">${esc(s.name)}</span><span class="prev">${prev?`Last lesson: <span class="dot ${NUM2K[prev]}">${prev}</span> ${BEHN[prev].name}`:'No earlier rating'}${tags.length?` · <b>${tags.map(esc).join(', ')}</b>`:''}</span></div>
+      <div class="who"><span class="nm">${esc(s.name)}</span><span class="prev">${prev?`Last lesson: <span class="dot ${NUM2K[prev]}">${prev}</span> <span class="pn">${BEHN[prev].name}</span>`:''}${tags.length?`${prev?' · ':''}<b>${tags.map(esc).join(', ')}</b>`:''}</span></div>
       <div class="lvbtns">${BEH.map(b=>`<button class="lv ${b.k} ${v===b.n?'on':''}" data-act="beh" data-sid="${s.id}" data-r="${b.n}" aria-pressed="${v===b.n}" aria-label="${esc(s.name)}: ${b.name}"><b>${b.n}</b><em>${b.name}</em></button>`).join('')}
         <button class="mini ${ab?'on':''}" data-act="absent" data-sid="${s.id}" aria-pressed="${ab}">Absent</button>
-        <button class="mini ${tags.length||e.n?'has':''}" data-act="behTags" data-sid="${s.id}" aria-expanded="${open}">Tags${tags.length?' '+tags.length:''}</button></div>
+        <button class="mini ${tags.length||e.n?'has':''}" data-act="behTags" data-sid="${s.id}" aria-expanded="${open}"><span>Tags</span>${tags.length?' '+tags.length:''}</button></div>
       ${open?`<div class="noteline tagbox">
         <div class="tagrow"><span class="eyebrow">Positive</span>${TAGS_POS.map(t=>`<button class="tagchip pos" data-act="tag" data-sid="${s.id}" data-t="${esc(t)}" aria-pressed="${tags.includes(t)}">${esc(t)}</button>`).join('')}</div>
         ${allowTags()||tags.some(t=>TAGS_NEG.includes(t))?`<div class="tagrow"><span class="eyebrow">Concern</span>${TAGS_NEG.filter(t=>allowTags()||tags.includes(t)).map(t=>`<button class="tagchip neg" data-act="tag" data-sid="${s.id}" data-t="${esc(t)}" aria-pressed="${tags.includes(t)}">${esc(t)}</button>`).join('')}</div>`:''}
         ${allowTags()||tags.includes(TAG_SICK)?`<div class="tagrow"><span class="eyebrow">Health</span><button class="tagchip sick" data-act="tag" data-sid="${s.id}" data-t="${TAG_SICK}" aria-pressed="${tags.includes(TAG_SICK)}">${TAG_SICK}</button></div>`:''}
         ${allowNotes()||e.n?`<label class="sr-only" for="bnote-${s.id}">Behavior note for ${esc(s.name)}</label><input type="text" id="bnote-${s.id}" data-bnote="${s.id}" value="${esc(e.n||'')}" placeholder="Note about ${esc(s.name)}’s behavior today" maxlength="240">`:''}
       </div>`:''}
-    </li>`}).join('')}</ol>`:`<div class="empty"><h3>No students yet</h3><p>Add names to ${esc(c.name)} in the Classes tab.</p><button class="btn primary" data-act="goto" data-tab="classes">Open Classes</button></div>`}
-  ${classObs.length?`<div class="panel" style="margin-top:18px"><h3>${esc(c.name)} behavior over time</h3><div class="chartbox">${chartSVG(classObs,BEH_LABELS)}</div><p class="obs" style="margin:0;color:var(--muted);font-size:13px">Line: class average each lesson. Dots: each student’s rating. Open Progress to see one student.</p></div>`:''}`;
+    </li>`}).join('')}</ol>${done<present?'<div class="asfill"><button class="btn" data-act="behFill">Mark the rest On track</button></div>':''}`:`<div class="empty"><h3>No students yet</h3><p>Add names to ${esc(c.name)} in the Classes tab.</p><button class="btn primary" data-act="goto" data-tab="classes">Open Classes</button></div>`}
+  ${classObs.length?`<div class="panel bhchart"><h3>${esc(c.name)} behavior over time</h3><div class="chartbox">${chartSVG(classObs,BEH_LABELS)}</div><p class="obs" style="margin:0;color:var(--muted);font-size:13px">Line: class average each lesson. Dots: each student’s rating. Open Progress to see one student.</p></div>`:''}`;
 }
 
 function deletedHTML(){
