@@ -2454,7 +2454,7 @@ function familySummary(c,st,lang,opt){
     if(best) t+=` A strength is ${critPhrase(best.cr)} (${LV[best.k].name}).`;
     if(next&&next!==best&&LV[next.k].n<LV[best.k].n){const goal=canDo(next.cr.desc);t+=goal?` Next step: we\u2019ll help ${first} ${goal}`:` Next step: ${first} will keep working on ${critPhrase(next.cr)}.`}
     const lps=u.lpItems.map(cr=>({cr,k:latestFor(c,st.id,u.id,cr.id)})).filter(x=>info('lp',x.k)?.k==='Y');
-    if(lps.length){const a=LP_ADJ[lps[0].cr.id.replace('lp-','')]||lps[0].cr.name.toLowerCase();t+=` As a learner, ${first} has shown what it means to be ${a}: ${first} ${lowerFirst(lps[0].cr.desc)}`}
+    if(lps.length){const a=LP_ADJ[lps[0].cr.id.replace('lp-','')]||lps[0].cr.name.toLowerCase();t+=` As a learner, ${first} has shown what it means to be ${a}${lpVerb(lps[0].cr)?`: ${first} ${lpVerb(lps[0].cr)}`:'.'}`}
     out.push(t);
   }
   const ad=opt.att===false?[]:absentDates(c,st.id);
@@ -4535,7 +4535,8 @@ const RC_KC={function:'how movement skills and strategies work in game situation
 const ATL_DOV={undmove:'[[shows|show]] a good understanding of movement in PE',creative:'[[moves|move]] creatively in PE',takepart:'[[takes|take]] a full part in PE lessons',takeresp:'[[takes|take]] responsibility in PE lessons',healthy:'[[understands|understand]] how activity helps keep bodies healthy',
   effort:'[[shows|show]] strong effort and perseverance in PE',selfm:'[[shows|show]] good self-management in PE',goals:'[[sets|set]] clear goals in PE',active:'[[makes|make]] active choices in PE',safety:'[[acts|act]] safely in PE'};
 /* A description can finish the sentence only when it starts with a verb such as "Follows"; other wording is left out */
-const lpDoes=cr=>{const d=String(cr.desc||'').trim();return /^(?!(?:this|always|students|sometimes)\b)[a-z]+s\b/i.test(d)?rcTok(lowerFirst(d)).replace(/[.\s]+$/,''):''};
+const lpVerb=cr=>{const d=String(cr.desc||'').trim();return /^(?!(?:this|always|students|sometimes)\b)[a-z]+s\b/i.test(d)?lowerFirst(d):''};
+const lpDoes=cr=>rcTok(lpVerb(cr)).replace(/[.\s]+$/,'');
 const rcGame=u=>noAmp(u.name).toLowerCase();
 /* Under 15 school days: no report. 15-20 school days: the guideline paragraph, without achievement marks */
 function rcLate(c,st,sem){
