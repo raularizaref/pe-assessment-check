@@ -810,6 +810,33 @@ html:lang(fr) .bh2 .lv{gap:4px}
   html:lang(fr) .pg2 .seg.gbview{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.pg2 .hrow{grid-template-columns:minmax(0,1fr) auto 40px}.pg2 .hrow .seq{grid-column:auto;order:0;max-width:112px;justify-content:flex-end}.pg2 .hrow .trend{text-align:right}
   .pg2 .hrow .seq:has(.none){max-width:none}}
+
+/* Classes, in the same style as Assess */
+.cl2 .grid2{gap:16px}.cl2 .grid2>section{display:grid;gap:16px;min-width:0}
+.cl2 .panel{margin:0!important;border-width:1px;padding:16px;gap:16px}.cl2 .panel h3{font-size:20px}
+.cl2 .clist{gap:8px}.cl2 .ccard{border-width:1px;border-radius:12px}
+.cl2 .ccard .head{padding:16px;gap:8px 12px}.cl2 .ccard .nm{font-size:20px;margin-right:0}.cl2 .gr{font-size:14px}.cl2 .tag{font-size:12px;letter-spacing:.02em;text-transform:none}
+.cl2 .ccard .meta{flex:1 1 100%;order:1}.clacts{order:2;display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}.cl2 .deleted-actions{order:2;margin:0}
+.cl2 summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;cursor:pointer;list-style:none}
+.cl2 summary::-webkit-details-marker{display:none}.cl2 .ttbox>summary::before{content:none}
+.cl2 details.panel>summary{margin:-8px 0}.cl2 details.panel:not([open]){gap:0}.cl2 details>summary svg{flex:none;transition:transform .12s}.cl2 details[open]>summary svg{transform:rotate(180deg)}
+.clbody{display:grid;gap:16px;padding-top:16px;min-width:0}.clbody>*{margin:0}.clbody>.btn{justify-self:start}.clgr[open] .gpick{margin-top:8px}.wrap:has(>.cl2)>.nudge{margin-top:8px}
+.cltxt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-width:0}
+.cl2 .roster-edit{border-top-width:1px;padding:16px;gap:16px}.cl2 .redit{gap:8px;align-items:center}.cl2 .redit input,.cl2 .adsteped input,.cl2 .adsteped select{min-height:44px}
+.cl2 .redit3{grid-template-columns:minmax(0,1fr) auto 44px}.cl2 .redit3 input{grid-column:auto}.cl2 .clx{padding:0;color:var(--muted)}.cl2 .field{gap:8px}
+.clgr[open]{display:grid;gap:8px}.clchg{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:.2em}.clgr .cltxt{display:grid;gap:4px}
+.cl2 .gpick{gap:8px 16px}.cl2 .gband>.glab,.cl2 .chkset legend{letter-spacing:.04em;text-transform:none}.cl2 .gbtn{border-width:1px;min-width:44px}.cl2 .gbtns{gap:8px}
+.cl2 .cldel{color:var(--lv-b-ink);margin-left:auto}
+.cl2 .lede{font-size:14px;margin:0}.cl2 .chk{font-size:14px;align-items:center;min-height:44px}.cl2 .chkset{gap:4px}.cl2 .chk input{margin:0}.cl2 .pset{gap:16px}
+.cl2 .ttdays{gap:8px 24px;grid-template-columns:minmax(0,1fr)}.cl2 .ttday{border-top-width:1px;padding-top:8px;gap:8px;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.cl2 .ttday h4{font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink)}.cl2 .ttday>*{grid-column:1/-1}.cl2 .ttday>h4{grid-column:1}.cl2 .ttday>.btn{grid-column:2;grid-row:1}.cl2 .ttday>.hint{margin:-8px 0 0}
+.cl2 .ttline{border-radius:8px;padding:4px 4px 4px 12px}.cl2 .ttform h5{font-size:14px;letter-spacing:0;text-transform:none}.cl2 .ttform{border-width:1px;padding:16px;gap:16px}
+.cl2 .adedit{border-width:1px;padding:16px;gap:16px}.cl2 .adsteped{gap:8px}.cl2 .adsteped label{font-size:12px}.cl2 .adedit h4{font-size:16px}
+.cl2 .schedname b{font-size:14px}.cl2 .schedname small{font-size:12px}.cl2 .empty{border-width:1px;padding:24px 16px}.cl2 .empty h3{font-size:20px}
+@media (min-width:561px){.cl2 .gband{grid-template-columns:176px minmax(0,1fr)}}
+@media (min-width:641px) and (max-width:860px){.cl2 .ccard .meta{flex:0 1 auto;order:0}.clacts{flex:none;margin-left:auto}.cl2 .ccard .head{padding:12px 16px}}
+@media (max-width:640px){.cl2 .clacts .btn{flex:1 1 auto;padding-inline:8px}.cl2 .adsteped{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.cl2 .gband{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <header class="top">
@@ -1953,11 +1980,11 @@ function ttForm(list){
 function ttPanel(){
   const list=classList();if(!list.length)return '';
   const all=ttAll(), n=all.filter(x=>x.ok).length;
-  return `<details class="panel ttbox" data-ttbox ${ui.ttOpen||!n||ttDraft?'open':''}><summary><h3 id="tt-h">My timetable</h3><span class="hint">${n?`${n} lesson${n===1?'':'s'} a week`:'Not set up yet'}</span></summary>
+  return `<details class="panel ttbox" data-ttbox ${ui.ttOpen||ttDraft?'open':''}><summary><span class="cltxt"><h3 id="tt-h">My timetable</h3><span class="hint">${n?`${n} lesson${n===1?'':'s'} a week`:'Not set up yet'}</span></span>${icoChev}</summary><div class="clbody">
     <p class="hint">Your PE lessons, the same every week. When you open the app it picks the class that’s on now, or the next one today. A class stays picked for 10 minutes after it ends.</p>
     <div class="ttdays">${TT_DAYS.map((dn,i)=>{const d=i+1, rows=all.filter(x=>x.d===d), draftHere=ttDraft&&ttDraft.d0===d;
       const lines=rows.map(r=>ttDraft&&ttDraft.id===r.id?ttForm(list):`<div class="ttline${r.ok?'':' bad'}"><span class="tttime">${r.s}–${r.e}</span><b class="ttcls">${live(r.c)?esc(S.classes[r.c].name):'<i>Class removed</i>'}</b><span class="ttbtns"><button class="btn small" data-act="ttEdit" data-id="${r.id}">Edit</button><button class="btn small ghost" data-act="ttDel" data-id="${r.id}" aria-label="Remove this lesson">✕</button></span></div>`).join('');
-      return `<div class="ttday"><h4>${dn}</h4>${lines||(draftHere&&!ttDraft.id?'':'<p class="hint">No PE lessons</p>')}${draftHere&&!ttDraft.id?ttForm(list):`<button class="btn small" data-act="ttAdd" data-d="${d}">+ Add a lesson</button>`}</div>`}).join('')}</div></details>`}
+      return `<div class="ttday"><h4>${dn}</h4>${lines||(draftHere&&!ttDraft.id?'':'<p class="hint">No PE lessons</p>')}${draftHere&&!ttDraft.id?ttForm(list):`<button class="btn small" data-act="ttAdd" data-d="${d}">+ Add a lesson</button>`}</div>`}).join('')}</div></div></details>`}
 /* Typing in the form only updates the draft, so nothing is redrawn under the teacher's fingers */
 function ttField(t){
   if(!ttDraft)return;const f=t.dataset.ttf,v=t.value;
@@ -1968,7 +1995,7 @@ function ttField(t){
     if(!ttDraft.eSet&&TT_HM.test(v)){ttDraft.e=ttHm(ttMin(v)+(ttDraft.dur||40));const ei=$('.ttform [data-ttf="e"]');if(ei)ei.value=ttDraft.e}return}
   if(f==='c')ttDraft.c=v}
 ['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ttf)ttField(t)},true));
-document.addEventListener('toggle',e=>{if(e.target&&e.target.matches&&e.target.matches('[data-ttbox]'))ui.ttOpen=e.target.open},true);
+document.addEventListener('toggle',e=>{if(e.target&&e.target.matches&&e.target.matches('[data-ttbox]'))ui.ttOpen=e.target.open;const k=e.target?.dataset?.clbox;if(k&&!(k==='nc'&&!classList().length))CL[k]=e.target.open},true);
 function ttSave(){
   if(!ttDraft)return;const f=ttDraft;
   /* Read the boxes too: some tablets only report a picked time when the box loses focus */
@@ -2219,6 +2246,7 @@ function noUnitsCard(c){const g=gradeName(c.grade);
 /* Assess layout: one line for the class, unit and date; what to mark; then the students. Everything used once a lesson
    sits behind Lesson tools, and the criterion's description and levels behind Details. AS remembers what is open. */
 const AS={ctx:false,tools:false,more:false,path:false,scale:false,gbinfo:false,gbdl:false,pginfo:false};
+const CL={nc:false,bk:false,pv:false,gr:false};   // open parts of the Classes screen
 const PG={v:'lv'};   // open part of the Progress screen; stays the same from student to student
 let CHN=false;       // true while a screen is drawn on a phone: graphs are drawn to fit it
 const icoChev='<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -2402,41 +2430,40 @@ function deletedHTML(){
 }
 function rClasses(){
   const list=classList();
-  return `${ttPanel()}<div class="grid2">
+  const fold=(k,open,t,hint,body)=>`<details class="panel clbox" data-clbox="${k}" ${open?'open':''}><summary><span class="cltxt"><h3 id="cl-${k}">${t}</h3>${hint?`<span class="hint">${hint}</span>`:''}</span>${icoChev}</summary><div class="clbody">${body}</div></details>`;
+  return `<div class="as2 cl2"><h2 class="sr-only">Your classes</h2><div class="grid2">
   <section>
-    <h2 class="sec">Your classes</h2><p class="lede">Tap a class to edit its roster.</p>
     ${list.length?`<div class="clist">${list.map(c=>{
       const open=ui.openClass===c.id;
       return `<div class="ccard"><div class="head"><span class="gr">${gradeTag(c.grade)}</span><span class="nm">${esc(c.name)}</span>${c.sample?'<span class="tag">Sample</span>':''}
         <span class="meta">${c.students.length} students · ${new Set([...c.sessions.map(s=>s.date),...Object.keys(c.behavior||{})]).size} lessons recorded</span>
+        <span class="clacts"><button class="btn small tape" data-act="assessClass" data-id="${c.id}">Assess</button>
         <button class="btn small" data-act="toggleClass" data-id="${c.id}" aria-expanded="${open}">${open?'Close':'Edit roster'}</button>
-        <button class="btn small tape" data-act="assessClass" data-id="${c.id}">Assess</button>
-        ${c.students.length?`<button class="btn small" data-act="famClass" data-id="${c.id}">Family reports</button>`:''}</div>
+        ${c.students.length?`<button class="btn small" data-act="famClass" data-id="${c.id}">Family reports</button>`:''}</span></div>
         ${open?`<div class="roster-edit">
           <label class="field"><span>Class name</span><input type="text" id="cname-${c.id}" data-cname="${c.id}" value="${esc(c.name)}"></label>
-          <div class="field"><span>Grade · ${gradeName(c.grade)}</span>${gradePicker('setGrade',c.grade,{id:c.id,label:'Grade for '+esc(c.name)})}</div>
-          <div class="field"><span>Students</span>${[...c.students].sort(byName).map(s=>`<div class="redit redit3"><input type="text" id="sn-${s.id}" data-sname="${c.id}|${s.id}" value="${esc(s.name)}" aria-label="Student name"><button class="btn small${isAd(c,s.id)?' adon':''}" data-act="adOpen" data-id="${c.id}" data-sid="${s.id}" aria-expanded="${ui.adEdit===c.id+'|'+s.id}">${isAd(c,s.id)?'Personalised pathway ✓':'Pathway'}</button><button class="btn small" data-act="rmStudent" data-id="${c.id}" data-sid="${s.id}">Remove</button></div>${ui.adEdit===c.id+'|'+s.id?adEditor(c,s):''}`).join('')||'<p class="lede">No students yet.</p>'}</div>
+          <details class="clgr" data-clbox="gr" ${CL.gr?'open':''}><summary><span class="cltxt"><span class="aslabel">Grade</span><b>${gradeName(c.grade)}</b></span><span class="clchg">Change</span></summary>${gradePicker('setGrade',c.grade,{id:c.id,label:'Grade for '+esc(c.name)})}</details>
+          <div class="field"><span>Students</span>${[...c.students].sort(byName).map(s=>`<div class="redit redit3"><input type="text" id="sn-${s.id}" data-sname="${c.id}|${s.id}" value="${esc(s.name)}" aria-label="Student name"><button class="btn small${isAd(c,s.id)?' adon':''}" data-act="adOpen" data-id="${c.id}" data-sid="${s.id}" aria-expanded="${ui.adEdit===c.id+'|'+s.id}"><span>Pathway</span>${isAd(c,s.id)?' ✓':''}</button><button class="btn small ghost clx" data-act="rmStudent" data-id="${c.id}" data-sid="${s.id}" aria-label="Remove student" title="Remove student">✕</button></div>${ui.adEdit===c.id+'|'+s.id?adEditor(c,s):''}`).join('')||'<p class="lede">No students yet.</p>'}</div>
           ${(c.removed||[]).length?`<div class="field"><span>Removed students · marks kept until erased</span>${c.removed.map(s=>`<div class="redit removed"><span>${esc(s.name)}</span><span class="row-actions"><button class="btn small" data-act="restoreStudent" data-id="${c.id}" data-sid="${s.id}">Bring back</button><button class="btn small danger" data-act="eraseStudent" data-id="${c.id}" data-sid="${s.id}">Erase permanently…</button></span></div>`).join('')}</div>`:''}
           <label class="field"><span>Add students (one per line)</span><textarea id="add-${c.id}" placeholder="First name and last initial, e.g. Ava L."></textarea></label>
           <div class="row-actions"><button class="btn primary" data-act="addStudents" data-id="${c.id}">Add students</button>
-          <button class="btn ghost" data-act="delClass" data-id="${c.id}">Delete class</button></div>
+          <button class="btn ghost cldel" data-act="delClass" data-id="${c.id}">Delete class</button></div>
         </div>`:''}</div>`}).join('')}</div>`:Object.values(S.classes).some(c=>c.deletedAt)?`<div class="empty"><h3>No active classes</h3><p>Deleted classes are kept below in Recently deleted. Restore one, or add a new class with the form.</p></div>`:`<div class="empty"><h3>No classes yet</h3><p>Use the form to add one, or load a sample class to try the app.</p><button class="btn tape" data-act="sample">Load sample class</button></div>`}
-    ${deletedHTML()}
-  </section>
-  <section class="panel" aria-labelledby="newc">
-    <h3 id="newc">New class</h3>
-    <label class="field"><span>Class name</span><input type="text" id="nc-name" placeholder="e.g. 4B, KG Blue or Grade 9 PE"></label>
+    ${fold('nc',CL.nc||!list.length,'New class','',`<label class="field"><span>Class name</span><input type="text" id="nc-name" placeholder="e.g. 4B, KG Blue or Grade 9 PE"></label>
     <div class="field"><span>Grade · <b id="nc-gname">${gradeName(ui.ncGrade??4)}</b></span>${gradePicker('ncGrade',ui.ncGrade??4,{domId:'nc-grade',label:'Grade for the new class'})}</div>
     <label class="field"><span>Students (one per line)</span><textarea id="nc-students" placeholder="First name and last initial, e.g. Ava L."></textarea></label>
     <p class="hint">First name and last initial is enough. Full names aren\u2019t needed.</p>
-    <button class="btn primary" data-act="createClass">Create class</button>
-    <hr style="border:0;border-top:1.5px solid var(--line);width:100%">
-    <h3>Backup</h3>
-    <p class="lede" style="margin:0"><span>Your classes are saved in this browser, on this device only. Download a backup file once a week: it’s your only copy if the browser’s data is cleared, and it moves your classes to another device.</span>${META.lastBackup?` Last backup: ${esc(fmtDay(new Date(+META.lastBackup-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)))}.`:''}</p>
+    <button class="btn primary" data-act="createClass">Create class</button>`)}
+    ${deletedHTML()}
+  </section>
+  <section>
+    ${ttPanel()}
+    ${fold('bk',CL.bk,'Backup',META.lastBackup?`Last backup: ${esc(fmtDay(new Date(+META.lastBackup-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)))}.`:'No backup yet.',`<p class="lede" style="margin:0"><span>Your classes are saved in this browser, on this device only. Download a backup file once a week: it’s your only copy if the browser’s data is cleared, and it moves your classes to another device.</span></p>
     <div class="row-actions"><button class="btn" data-act="backup">Download backup</button>
-      <button class="btn" data-act="loadFile">Load a backup file</button><input type="file" id="restore" accept=".json,application/json" hidden tabindex="-1" aria-hidden="true"></div>
-    ${privacyPanel()}
-  </section></div>`;
+      <button class="btn" data-act="loadFile">Load a backup file</button></div>`)}
+    ${fold('pv',CL.pv,'Privacy &amp; data','',privacyPanel().replace(/^\s*<hr class="sep"><h3[^>]*>.*?<\/h3>/,''))}
+    <input type="file" id="restore" accept=".json,application/json" hidden tabindex="-1" aria-hidden="true">
+  </section></div></div>`;
 }
 function privacyPanel(){
   const st=SET(), r=st.retain||'', n=retainDays();
@@ -4208,7 +4235,7 @@ V.addEventListener('click',e=>{
       const name=$('#nc-name').value.trim(); if(!name){toast('Give the class a name first.');$('#nc-name').focus();break}
       const names=$('#nc-students').value.split(/\n|\r|;/).map(s=>s.trim()).filter(Boolean);
       const nc={id:uid(),name:cleanName(name),grade:ui.ncGrade??4,students:names.map(n=>({id:uid(),name:cleanName(n)})).filter(x=>x.name),removed:[],sessions:[],behavior:{},absent:{}};
-      S.classes[nc.id]=nc; ui.cls=ui.gbCls=ui.pgCls=nc.id; ui.openClass=nc.id; touch(nc.id); render();
+      S.classes[nc.id]=nc; ui.cls=ui.gbCls=ui.pgCls=nc.id; ui.openClass=nc.id; CL.nc=false; touch(nc.id); render();
       toast(`${name} created with ${names.length} student${names.length===1?'':'s'}${names.some(fullName)?'. Tip: first name and last initial is enough':''}`); break;}
     case 'addStudents':{
       const cc=S.classes[b.dataset.id]; const names=$('#add-'+cc.id).value.split(/\n|\r|;/).map(s=>s.trim()).filter(Boolean);
@@ -4526,6 +4553,9 @@ add(ZH,{"How levels work":"水平说明","Unit levels":"单元水平","Unit 2 co
 {const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};
 add(FR,{"Levels":"Niveaux","Goal":"Objectif","Reports":"Rapports","Previous student":"Élève précédent","Next student":"Élève suivant","Student":"Élève","How to read this graph":"Comment lire ce graphique","Reports are written from the Big 3 marks, so this student needs some first.":"Les rapports sont rédigés à partir des 3 grands critères; il faut donc d’abord évaluer cet élève."});
 add(ZH,{"Levels":"水平","Goal":"目标","Reports":"报告","Previous student":"上一位学生","Next student":"下一位学生","Student":"学生","How to read this graph":"如何看这张图","Reports are written from the Big 3 marks, so this student needs some first.":"报告根据三大标准的评分撰写，请先为该学生评分。"})}
+{const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};
+add(FR,{"Remove student":"Retirer l’élève","Change":"Modifier","Pathway":"Parcours"});
+add(ZH,{"Remove student":"移除学生","Change":"更改","Pathway":"个性化路径"})}
 const famLang=()=>LANGS.includes(ui.famLang)?ui.famLang:LANG;
 const I18N_SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','NOSCRIPT']);
 const NUMRX=/\d+(?:\.\d+)?/g;
