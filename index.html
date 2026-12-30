@@ -837,6 +837,25 @@ html:lang(fr) .bh2 .lv{gap:4px}
 @media (min-width:641px) and (max-width:860px){.cl2 .ccard .meta{flex:0 1 auto;order:0}.clacts{flex:none;margin-left:auto}.cl2 .ccard .head{padding:12px 16px}}
 @media (max-width:640px){.cl2 .clacts .btn{flex:1 1 auto;padding-inline:8px}.cl2 .adsteped{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.cl2 .gband{grid-template-columns:minmax(0,1fr)}}
+
+/* Units, in the same style as Assess */
+.un2>.panel{width:100%;max-width:820px;margin-inline:auto!important;display:grid;grid-template-columns:minmax(0,1fr)}.un2 .panel>*{margin:0;min-width:0}
+.un2 .row-actions{margin:0;gap:8px}.cl2 .clchg{white-space:nowrap}@media (max-width:480px){.un2 .ucard>.row-actions .btn{padding-inline:8px}.un2 .ucard>.row-actions .umbtn{gap:4px}}
+@media (min-width:561px){.cl2 .gband{grid-template-columns:200px minmax(0,1fr)}}
+.un2 .uhead{margin:0;display:flex;align-items:baseline}.un2 .uhead h3{font-size:20px}.un2 .uhead b{font-size:16px}
+.un2>.clgr[open]{gap:16px}.un2 .ugq{align-items:center}.un2 .ugq .gbtn{flex:none}
+.un2 .gbtn small{font-size:12px}.un2 .ulist{gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));align-items:start}
+.un2 .ucard{border-width:1px;border-radius:12px;padding:16px;gap:8px 12px}.un2 .ucard .nm{margin-right:0}.un2 .ucard .meta{font-size:14px}.un2 .ucard.archived{opacity:1}
+.un2 .ucard>.row-actions{flex:1 1 100%}.umbtn{display:inline-flex;align-items:center;gap:8px;margin-left:auto}.umbtn svg{transition:transform .12s}.umbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.umore{flex:1 1 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding-top:12px}.umore .btn.ghost{border-color:var(--line)}
+.un2 .ovbox,.un2 .libbox{margin:0}.un2 .libbox{border-width:1px;padding:8px 16px}.un2 .libbox .librow,.un2 .libbox .libskills{margin:8px 0}.un2 .libbox summary{flex-wrap:wrap;gap:4px 16px}.un2 .libbox summary .hint{flex:1 1 100%;margin:0}
+.un2 .libskills{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}.un2 .libskill{padding:16px;gap:8px}
+.unback{margin:-8px 0 -8px -8px!important}.un2 #uf-h:focus,.un2 #rb-h:focus{outline:none}
+.un2 .critbox{border-width:1px;padding:16px;gap:16px}.un2 .critbox .hd b{font-size:16px}.un2 .pickf>small,.un2 .subbox>small{letter-spacing:.04em;text-transform:none}.un2 .pickf{gap:8px}
+.un2 .subbox,.un2 .subfold[open]{gap:12px}.un2 .subrow{gap:8px}.un2 .pickrow input[type=text],.un2 input[type=text],.un2 select{min-height:44px}.un2 .keyrow{gap:8px}
+.un2 .uopt[open]{gap:16px}.un2 .curpick{margin:0}.un2 .curpick .seg button{min-height:44px}
+.un2 .rbload{border-width:1px;padding:16px;gap:12px}.un2 .rbload h4{font-size:16px}.un2 .rbitem{border-width:1px;padding:8px 16px 16px;gap:8px}.un2 .rblv{font-size:14px}.un2 .rblv textarea{font-size:16px}
+.un2 .poibox .nm,.un2 .pcard .nm{font-size:16px}.un2 .pcard,.un2 .pcard ul,.un2 .ovsec,.un2 .gchip{font-size:14px}.un2 .gchip{min-height:44px}.un2 .ovbox summary{font-size:14px}.un2 .ovsec b{letter-spacing:.04em;text-transform:none}
 </style>
 
 <header class="top">
@@ -2246,6 +2265,8 @@ function noUnitsCard(c){const g=gradeName(c.grade);
 /* Assess layout: one line for the class, unit and date; what to mark; then the students. Everything used once a lesson
    sits behind Lesson tools, and the criterion's description and levels behind Details. AS remembers what is open. */
 const AS={ctx:false,tools:false,more:false,path:false,scale:false,gbinfo:false,gbdl:false,pginfo:false};
+const UN={form:false};   // the unit form is open
+function ufGo(){UN.form=true;render();window.scrollTo({top:0});$('#uf-h')?.focus({preventScroll:true})}
 const CL={nc:false,bk:false,pv:false,gr:false};   // open parts of the Classes screen
 const PG={v:'lv'};   // open part of the Progress screen; stays the same from student to student
 let CHN=false;       // true while a screen is drawn on a phone: graphs are drawn to fit it
@@ -2442,7 +2463,7 @@ function rClasses(){
         ${c.students.length?`<button class="btn small" data-act="famClass" data-id="${c.id}">Family reports</button>`:''}</span></div>
         ${open?`<div class="roster-edit">
           <label class="field"><span>Class name</span><input type="text" id="cname-${c.id}" data-cname="${c.id}" value="${esc(c.name)}"></label>
-          <details class="clgr" data-clbox="gr" ${CL.gr?'open':''}><summary><span class="cltxt"><span class="aslabel">Grade</span><b>${gradeName(c.grade)}</b></span><span class="clchg">Change</span></summary>${gradePicker('setGrade',c.grade,{id:c.id,label:'Grade for '+esc(c.name)})}</details>
+          <details class="clgr" data-clbox="gr" ${CL.gr?'open':''}><summary><span class="cltxt"><span class="aslabel">Grade</span><b>${gradeName(c.grade)}</b></span><span class="clchg">Change grade</span></summary>${gradePicker('setGrade',c.grade,{id:c.id,label:'Grade for '+esc(c.name)})}</details>
           <div class="field"><span>Students</span>${[...c.students].sort(byName).map(s=>`<div class="redit redit3"><input type="text" id="sn-${s.id}" data-sname="${c.id}|${s.id}" value="${esc(s.name)}" aria-label="Student name"><button class="btn small${isAd(c,s.id)?' adon':''}" data-act="adOpen" data-id="${c.id}" data-sid="${s.id}" aria-expanded="${ui.adEdit===c.id+'|'+s.id}"><span>Pathway</span>${isAd(c,s.id)?' ✓':''}</button><button class="btn small ghost clx" data-act="rmStudent" data-id="${c.id}" data-sid="${s.id}" aria-label="Remove student" title="Remove student">✕</button></div>${ui.adEdit===c.id+'|'+s.id?adEditor(c,s):''}`).join('')||'<p class="lede">No students yet.</p>'}</div>
           ${(c.removed||[]).length?`<div class="field"><span>Removed students · marks kept until erased</span>${c.removed.map(s=>`<div class="redit removed"><span>${esc(s.name)}</span><span class="row-actions"><button class="btn small" data-act="restoreStudent" data-id="${c.id}" data-sid="${s.id}">Bring back</button><button class="btn small danger" data-act="eraseStudent" data-id="${c.id}" data-sid="${s.id}">Erase permanently…</button></span></div>`).join('')}</div>`:''}
           <label class="field"><span>Add students (one per line)</span><textarea id="add-${c.id}" placeholder="First name and last initial, e.g. Ava L."></textarea></label>
@@ -3570,12 +3591,15 @@ function readUnitForm(){
     if(cb.checked)unitDraft[grp][k]=v('uf-'+grp+'d-'+k)||'';else delete unitDraft[grp][k]}}}
 const fmtStamp=t=>t?new Date(t).toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'}):'';
 function unitCardHTML(u,mine){
-  const crit=u.crit.map(c=>esc(c.s||c.name)+(c.sub&&c.sub.length?` (${c.sub.map(x=>esc(x.name)).join(', ')})`:'')).join(' · ');
-  return `<div class="ucard${u.archived?' archived':''}"><span class="gr">${gradeTag(gradeOf(u))}</span><span class="nm">${esc(u.name)}</span>
+  const k='u:'+u.id, open=!!CL[k]||u.archived, subs=u.crit.flatMap(c=>(c.sub||[]).map(x=>esc(x.name)));
+  const crit=u.crit.map(c=>esc(c.s||c.name)).join(' · ');
+  return `<div class="ucard${u.archived?' archived':''}"><span class="nm">${esc(u.name)}</span>
     ${u.custom?'<span class="tag">Teacher-made</span>':'<span class="tag">POI</span>'}${curOf(u)!=='ib'?`<span class="tag">${CURR[curOf(u)].name}</span>`:''}${u.archived?'<span class="tag warn">Archived</span>':''}${rbFor(u.id)?'<span class="tag">Rubric</span>':''}
-    <span class="row-actions">${unitsCol?`<button class="btn small" data-act="rbOpen" data-id="${u.id}">Rubric</button>`:''}${u.custom&&mine&&!u.archived?`<button class="btn small" data-act="ufEdit" data-id="${u.id}">Edit</button>`:''}${u.custom&&(mine||isAdmin)?(u.archived?`<button class="btn small" data-act="ufRestore" data-id="${u.id}">Restore</button>`:`<button class="btn small ghost" data-act="ufArchive" data-id="${u.id}">Archive</button>`)+`<button class="btn small ghost danger" data-act="ufDelete" data-id="${u.id}">Delete</button>`:''}${acct&&acct!=='local'?`<button class="btn small ghost" data-act="ufDup" data-id="${u.id}">Copy as new</button>`:''}</span>
-    ${u.custom?`<span class="meta">${u.src?`From POI (${esc(u.src)}) · `:''}Made by ${esc(creatorName(u.by))} · ${esc(fmtStamp(u.at))}${u.edited>u.at+6e4?` · edited ${esc(fmtStamp(u.edited))}`:''}</span>`:''}
-    <span class="meta">Big 3: ${crit}${u.lp.length?` · ${u.lp.length} ${G(u)[1].short}`:''}${u.atl.length?` · ${u.atl.length} ${G(u)[2].short}`:''}${u.key?` · ${esc(u.key)}`:''}</span>${u.str?`<span class="meta">Strands: ${esc(u.str)}</span>`:''}${ovDetails(u)}</div>`}
+    <span class="meta">Big 3: ${crit}</span>
+    <span class="row-actions">${unitsCol?`<button class="btn small" data-act="rbOpen" data-id="${u.id}">Rubric</button>`:''}${u.custom&&mine&&!u.archived?`<button class="btn small" data-act="ufEdit" data-id="${u.id}">Edit</button>`:''}${u.archived?'':`<button class="btn small ghost umbtn" data-act="uMore" data-id="${u.id}" aria-expanded="${open}"><span>More</span>${icoChev}</button>`}</span>
+    ${open?`<div class="umore">${u.custom?`<span class="meta">${u.src?`From POI (${esc(u.src)}) · `:''}Made by ${esc(creatorName(u.by))} · ${esc(fmtStamp(u.at))}${u.edited>u.at+6e4?` · edited ${esc(fmtStamp(u.edited))}`:''}</span>`:''}
+      <span class="meta">${[u.lp.length?`<span>${G(u)[1].short}</span> ${u.lp.length}`:'',u.atl.length?`<span>${G(u)[2].short}</span> ${u.atl.length}`:'',u.key?`<span>${esc(u.key)}</span>`:''].filter(Boolean).join(' · ')}</span>
+      ${subs.length?`<span class="meta"><span>Specific skills</span>: ${subs.join(', ')}</span>`:''}${u.str?`<span class="meta">Strands: ${esc(u.str)}</span>`:''}${ovDetails(u)}<span class="row-actions">${u.custom&&(mine||isAdmin)?(u.archived?`<button class="btn small" data-act="ufRestore" data-id="${u.id}">Restore</button>`:`<button class="btn small ghost" data-act="ufArchive" data-id="${u.id}">Archive</button>`)+`<button class="btn small ghost danger" data-act="ufDelete" data-id="${u.id}">Delete</button>`:''}${acct&&acct!=='local'?`<button class="btn small ghost" data-act="ufDup" data-id="${u.id}">Copy as new</button>`:''}</span></div>`:''}</div>`}
 /* ---------- POI loader: a teacher's planner becomes a grade's units ----------
    Word, Excel, PowerPoint and text files are read here in the page; photos of pages go to Claude as images.
    Claude suggests units in the app's own shape, and nothing is saved until the teacher reviews and confirms. */
@@ -3769,7 +3793,7 @@ async function savePoi(){
   finally{render()}}
 function poiPanel(canShare){
   if(!canShare) return '';
-  if(!POI.open) return `<div class="row-actions" style="margin-bottom:6px"><button class="btn tape" data-act="ufNew">+ New unit</button><button class="btn" data-act="poiOpen">Load POI or Toddle unit</button><button class="btn" data-act="rbLoad">Load a rubric</button></div>`;
+  if(!POI.open) return `<div class="row-actions untools"><button class="btn tape" data-act="ufNew">+ New unit</button><button class="btn" data-act="rbLoad">Load a rubric</button>${sampleFn?`<button class="btn" data-act="poiOpen">Load POI or Toddle unit</button>`:''}${unitDraft.name.trim()?`<button class="btn" data-act="ufGoOn"><span>Continue:</span> <span>${esc(unitDraft.name.trim())}</span></button>`:''}</div>`;
   const gs=sortG(POI.grades), gn=gradesName(gs), toddle=POI.kind==='toddle';
   if(!sampleFn) return `<section class="panel poibox" aria-labelledby="poi-h"><h3 id="poi-h">Load a POI or Toddle unit plan</h3><p class="lede" style="margin:0">This copy of the app doesn’t use Claude, so documents can’t be read automatically. Create the units with the form instead.</p><div class="row-actions"><button class="btn" data-act="poiClose">Close</button></div></section>`;
   const reading=POI.status==='reading'||POI.busyFiles, saving=POI.status==='saving';
@@ -3816,28 +3840,27 @@ function rUnits(){
   const ug=isGrade(ui.uGrade)?+ui.uGrade:(S.classes[ui.cls]?+S.classes[ui.cls].grade:3);
   const counts=Object.fromEntries(GRADES.map(g=>[g,unitsForGrade(g).filter(u=>!u.archived).length]));
   const list=unitsForGrade(ug), made=list.filter(u=>u.custom&&!u.archived).length;
-  const groups=`<div class="field"><span>Show units for</span>${gradePicker('uGrade',ug,{counts,label:'Show units for grade'})}</div>
-    <div class="uhead"><h3>${gradeName(ug)}</h3><span class="hint">${counts[ug]} unit${counts[ug]===1?'':'s'}${made?` · ${made} teacher-made`:''}</span></div>
-    ${list.length?`<div class="ulist">${list.map(u=>unitCardHTML(u,!!myId&&u.by===myId)).join('')}</div>`:`<div class="empty"><h3>No ${gradeName(ug)} units yet</h3><p>${canShare?`Create the first one with the form, or copy a unit from another grade and change its grade.`:`Reload the page to create units.`}</p>${canShare?`<button class="btn primary" data-act="ufNewFor" data-g="${ug}">Create a ${gradeName(ug)} unit</button>`:''}</div>`}`;
+  const act=list.filter(u=>!u.archived), arch=list.filter(u=>u.archived), card=u=>unitCardHTML(u,!!myId&&u.by===myId);
+  const mineG=[...new Set(classList().map(c=>+c.grade))].filter(isGrade).sort((a,b)=>GRADES.indexOf(a)-GRADES.indexOf(b));
+  const fold=(k,sum,body,cls)=>`<details class="clgr ${cls||''}" data-clbox="${k}" ${CL[k]?'open':''}><summary>${sum}</summary>${body}</details>`;
+  const groups=`${fold('ug',`<span class="cltxt uhead"><h3>${gradeName(ug)}</h3><span class="hint">${counts[ug]} unit${counts[ug]===1?'':'s'}${made?` · ${made} teacher-made`:''}</span></span><span class="clchg">Change grade</span>`,gradePicker('uGrade',ug,{counts,label:'Show units for grade'}),'ugsel')}
+    ${mineG.length>1?`<div class="row-actions ugq" role="group" aria-label="Your grades"><span class="aslabel">Your grades</span>${mineG.map(g=>`<button class="gbtn" data-act="uGrade" data-g="${g}" aria-pressed="${g===ug}" aria-label="${gradeName(g)}">${gradeShort(g)}</button>`).join('')}</div>`:''}
+    ${act.length?`<div class="ulist">${act.map(card).join('')}</div>`:`<div class="empty"><h3>No ${gradeName(ug)} units yet</h3><p>${canShare?`Create the first one with the form, or copy a unit from another grade and change its grade.`:`Reload the page to create units.`}</p>${canShare?`<button class="btn primary" data-act="ufNewFor" data-g="${ug}">Create a ${gradeName(ug)} unit</button>`:''}</div>`}
+    ${arch.length?fold('uar',`<span class="cltxt uhead"><b>Archived units</b><span class="hint">${arch.length}</span></span>${icoChev}`,`<div class="ulist">${arch.map(card).join('')}</div>`):''}`;
   const st=!canShare?''
     :unitsNet==='error'?'<div class="nudge warnband"><span><b>Can’t reach the shared unit list.</b> Units you create may not save. Reload the page to try again.</span></div>'
     :unitsNet!=='online'?'<p class="hint">Loading teacher-made units…</p>':'';
-  const pick=(grp,names)=>`<fieldset class="chkset"><legend>${G(d)[grp==='lp'?1:2].name}</legend><div class="pickrow">${Object.entries(names).map(([k,n])=>{const on=k in d[grp];
-    return `<label class="chk"><input type="checkbox" id="uf-${grp}-${k}" data-uf="1" ${on?'checked':''} data-act="ufTick"> ${esc(n)}</label>${on?`<input type="text" id="uf-${grp}d-${k}" data-uf="1" maxlength="400" value="${esc(d[grp][k])}" placeholder="What it looks like in this unit (optional)" aria-label="${esc(n)} description">`:''}`}).join('')}</div></fieldset>`;
-  return `<div class="grid2">
-  <section>
-    <h2 class="sec">Units</h2><p class="lede">Every unit you can assess, by grade. Units made here appear in Assess, Gradebook and Progress for classes of that grade.</p>
-    <div class="field curpick"><span>Curriculum for new units</span><div class="seg" role="group" aria-label="Curriculum for new units">${Object.entries(CURR).map(([k,v])=>`<button data-act="uCur" data-v="${k}" aria-pressed="${(CURR[ui.uCur]?ui.uCur:'ib')===k}">${v.name}</button>`).join('')}</div>
-      <p class="hint">${(CURR[ui.uCur]?ui.uCur:'ib')==='cam'?'Units use the Big 3 success criteria plus the Cambridge learner attributes (confident, responsible, reflective, innovative, engaged) and the Cambridge PE strands.':(CURR[ui.uCur]?ui.uCur:'ib')==='basis'?'BASIS doesn’t publish PE standards of its own, so units use the Big 3 success criteria plus the social and personal skills of the SHAPE America standards. Rename or describe them in your campus’s words in each unit.':'Units use the Big 3 success criteria plus the IB Learner Profile and Approaches to Learning.'} Each unit keeps the curriculum it was made with.</p></div>
-    ${poiPanel(canShare)}${rbPanel()}
-    ${st}${groups}
-  </section>
-  ${!canShare?`<section class="panel"><h3>New unit</h3><p class="lede" style="margin:0">Units can’t be opened right now. Reload the page to try again.</p></section>`:`<section class="panel" aria-labelledby="uf-h">
-    <h3 id="uf-h">${d.id?'Edit unit':'New unit'}</h3><p class="hint curhint"><span>Curriculum:</span> <b>${CURR[curOf(d)].name}</b>${d.id?'':' <span>(change it at the top of this page)</span>'}</p>
+  const pick=(grp,names)=>`<details class="clgr" data-clbox="u${grp}" ${CL['u'+grp]?'open':''}><summary><span class="cltxt uhead"><b>${G(d)[grp==='lp'?1:2].name}</b><span class="hint"><span>Chosen</span>: ${Object.keys(d[grp]).length}</span></span>${icoChev}</summary><div class="pickrow">${Object.entries(names).map(([k,n])=>{const on=k in d[grp];
+    return `<label class="chk"><input type="checkbox" id="uf-${grp}-${k}" data-uf="1" ${on?'checked':''} data-act="ufTick"> ${esc(n)}</label>${on?`<input type="text" id="uf-${grp}d-${k}" data-uf="1" maxlength="400" value="${esc(d[grp][k])}" placeholder="What it looks like in this unit (optional)" aria-label="${esc(n)} description">`:''}`}).join('')}</div></details>`;
+  const curp=`<div class="field curpick"><span>Curriculum for new units</span><div class="seg" role="group" aria-label="Curriculum for new units">${Object.entries(CURR).map(([k,v])=>`<button data-act="uCur" data-v="${k}" aria-pressed="${(CURR[ui.uCur]?ui.uCur:'ib')===k}">${v.name}</button>`).join('')}</div>
+      <p class="hint">${(CURR[ui.uCur]?ui.uCur:'ib')==='cam'?'Units use the Big 3 success criteria plus the Cambridge learner attributes (confident, responsible, reflective, innovative, engaged) and the Cambridge PE strands.':(CURR[ui.uCur]?ui.uCur:'ib')==='basis'?'BASIS doesn’t publish PE standards of its own, so units use the Big 3 success criteria plus the social and personal skills of the SHAPE America standards. Rename or describe them in your campus’s words in each unit.':'Units use the Big 3 success criteria plus the IB Learner Profile and Approaches to Learning.'} Each unit keeps the curriculum it was made with.</p></div>`;
+  const wrap=h=>`<div class="as2 cl2 un2"><h2 class="sr-only">Units</h2>${h}</div>`;
+  /* One job at a time: the form or a rubric takes the whole screen, then the list comes back */
+  if(UN.form&&canShare) return wrap(`<section class="panel" aria-labelledby="uf-h">
+    <div class="unback"><button class="btn small ghost" data-act="ufBack">← All units</button></div>
+    <h3 id="uf-h" tabindex="-1">${d.id?'Edit unit':'New unit'}</h3>${d.id?'':`<p class="hint">Units made here appear in Assess, Gradebook and Progress for classes of that grade.</p>`}${d.id?`<p class="hint curhint"><span>Curriculum:</span> <b>${CURR[curOf(d)].name}</b></p>`:curp}
     <div class="field"><span>Unit name</span><div class="pickf">${pickField('name','uf-name','Unit name',d.name,fo.names,{max:80,ph:'e.g. Invasion Games',empty:'Choose a unit…'})}</div>${!d.id&&d.name.trim()&&unitsForGrade(d.grade).some(u=>!u.archived&&u.name.trim().toLowerCase()===d.name.trim().toLowerCase())?`<p class="hint">${gradeName(d.grade)} already has a unit called ${esc(d.name.trim())}. Saving creates a second one; to change the existing one, use Edit on its card.</p>`:''}</div>
-    <div class="field"><span>Grade · ${gradeName(d.grade)}</span>${d.id?`<p class="hint">A saved unit keeps its grade, so marks recorded for it stay with that grade’s classes. To use it in another grade, choose Copy as new on its card.</p>`:gradePicker('ufGrade',d.grade,{label:'Grade for this unit'})}</div>
-    <div class="field"><span>Key concepts (optional)</span><div class="keyrow">${Array.from({length:Math.min(5,Math.max(3,d.keys.filter(Boolean).length))},(_,i)=>`<div class="pickf">${pickField('key'+i,'uf-key-'+i,'Key concept '+(i+1),d.keys[i]||'',fo.keys,{max:40,ph:'Key concept',empty:'Choose…'})}</div>`).join('')}</div></div>
-    <div class="field"><span>Curriculum strands (optional)</span><p class="hint">${curOf(d)==='cam'?'Choose the Cambridge PE strands':curOf(d)==='basis'?'Choose the SHAPE America standards':'Choose the IB, New Brunswick or SHAPE America strands'} this unit addresses for ${gradeName(d.grade)}.</p><div class="keyrow">${Array.from({length:Math.min(STR_MAX,Math.max(2,d.strs.filter(Boolean).length+1))},(_,i)=>`<div class="pickf">${pickField('str'+i,'uf-str-'+i,'Curriculum strand '+(i+1),d.strs[i]||'',fo.strs,{max:60,ph:'Strand or outcome',empty:'Choose…'})}</div>`).join('')}</div></div>
+    ${d.id?`<div class="field"><span>Grade · ${gradeName(d.grade)}</span>${`<p class="hint">A saved unit keeps its grade, so marks recorded for it stay with that grade’s classes. To use it in another grade, choose Copy as new on its card.</p>`}</div>`:fold('ufg',`<span class="cltxt"><span class="aslabel">Grade</span><b>${gradeName(d.grade)}</b></span><span class="clchg">Change grade</span>`,gradePicker('ufGrade',d.grade,{label:'Grade for this unit'}))}
     <div class="field"><span>Big 3 success criteria (assessed Beginning to Extending)</span>
       <p class="hint">${fo.fromSame?`Skill choices come from ${esc(d.name.trim())} units already loaded, this grade first.`:fo.any?`Choose a unit name to see that unit’s skills. For now the choices come from all ${gradeName(d.grade)} units.`:`No ${gradeName(d.grade)} units are loaded yet, so type the skills with Other, or load a POI first.`}</p>
       <p class="hint">Up to ${MAX_CRIT} criteria. Each can hold up to ${MAX_SUB} specific skills, assessed one by one; the criterion’s level is their average.</p>
@@ -3846,17 +3869,21 @@ function rUnits(){
         <div class="row2"><div class="pickf"><small>Short label</small>${pickField('cs'+i,'uf-cs-'+i,`Criterion ${i+1} short label`,c.s,fo.short,{max:24,ph:'Short label, e.g. Passing',empty:'Short label…'})}</div>
         <div class="pickf"><small>Full skill name</small>${pickField('cn'+i,'uf-cn-'+i,`Criterion ${i+1} full skill name`,c.name,fo.full,{max:80,ph:'Full name, e.g. Passing & receiving',empty:'Full skill name…'})}</div></div>
         <textarea id="uf-cd-${i}" data-uf="1" maxlength="400" placeholder="I can… (what students show)" aria-label="Criterion ${i+1} description">${esc(c.desc)}</textarea>
-        <div class="subbox"><small>Specific skills (optional)</small>
+        <details class="clgr subfold" data-clbox="us${i}" ${c.sub.length||CL['us'+i]?'open':''}><summary><span class="cltxt uhead"><b>Specific skills (optional)</b>${c.sub.length?`<span class="hint">${c.sub.length}</span>`:''}</span>${icoChev}</summary><div class="subbox">
           ${c.sub.map((x,j)=>`<div class="subrow"><input type="text" id="uf-sn-${i}-${j}" data-uf="1" maxlength="60" value="${esc(x.name)}" placeholder="Specific skill, e.g. Chest pass" aria-label="Criterion ${i+1}, specific skill ${j+1}"><input type="text" id="uf-sl-${i}-${j}" data-uf="1" maxlength="110" value="${esc(x.lad)}" placeholder="Distances or conditions, e.g. 3 m, 5 m, 8 m" aria-label="Criterion ${i+1}, distances or conditions for specific skill ${j+1}">${d.saved.includes(x.id)?'<span></span>':`<button class="btn small ghost" data-act="ufRmSub" data-i="${i}" data-j="${j}">Remove</button>`}</div>`).join('')}
           ${c.sub.length<MAX_SUB?`<button class="btn small" data-act="ufAddSub" data-i="${i}">+ Add specific skill</button>`:''}
           ${c.sub.length?'':`<div class="pickf"><small>Distance or condition levels (optional)</small><input type="text" id="uf-cl-${i}" data-uf="1" maxlength="110" value="${esc(c.lad)}" placeholder="e.g. 3 m, 5 m, 8 m" aria-label="Criterion ${i+1}, distance or condition levels"></div>`}
-        </div></div>`).join('')}
+        </div></details></div>`).join('')}
       ${d.crit.length<MAX_CRIT?'<button class="btn small" data-act="ufAddCrit">+ Add criterion</button>':''}
     </div>
+    ${fold('uks',`<span class="cltxt uhead"><b>Key concepts and strands</b><span class="hint"><span>Chosen</span>: ${[...d.keys,...d.strs].filter(Boolean).length}</span></span>${icoChev}`,`<div class="field"><span>Key concepts (optional)</span><div class="keyrow">${Array.from({length:Math.min(5,Math.max(3,d.keys.filter(Boolean).length))},(_,i)=>`<div class="pickf">${pickField('key'+i,'uf-key-'+i,'Key concept '+(i+1),d.keys[i]||'',fo.keys,{max:40,ph:'Key concept',empty:'Choose…'})}</div>`).join('')}</div></div>
+    <div class="field"><span>Curriculum strands (optional)</span><p class="hint">${curOf(d)==='cam'?'Choose the Cambridge PE strands':curOf(d)==='basis'?'Choose the SHAPE America standards':'Choose the IB, New Brunswick or SHAPE America strands'} this unit addresses for ${gradeName(d.grade)}.</p><div class="keyrow">${Array.from({length:Math.min(STR_MAX,Math.max(2,d.strs.filter(Boolean).length+1))},(_,i)=>`<div class="pickf">${pickField('str'+i,'uf-str-'+i,'Curriculum strand '+(i+1),d.strs[i]||'',fo.strs,{max:60,ph:'Strand or outcome',empty:'Choose…'})}</div>`).join('')}</div></div>`,'uopt')}
     ${pick('lp',curNames(d.cur,'lp'))}${pick('atl',curNames(d.cur,'atl'))}
     <div class="row-actions"><button class="btn primary" data-act="ufSave" ${canShare&&!unitSaving?'':'disabled'}>${unitSaving?'Saving…':d.id?'Save changes':'Create unit'}</button>${d.id||d.name?'<button class="btn ghost" data-act="ufCancel">Cancel</button>':''}</div>
     ${d.id?'<p class="hint">Saved criteria can be renamed but not removed, so marks other teachers recorded against them are never hidden. Copy the unit as new to start a different set.</p>':''}
-  </section>`}</div>`}
+  </section>`);
+  if(RB.open&&canShare) return wrap(rbPanel());
+  return wrap(`${POI.open&&canShare?curp:''}${poiPanel(canShare)}${st}${groups}${canShare?'':`<section class="panel"><h3>New unit</h3><p class="lede" style="margin:0">Units can’t be opened right now. Reload the page to try again.</p></section>`}`)}
 /* Sport skill library: choose a sport and area, then add a major skill as a criterion with its specific skills and distances */
 function libPanel(d){
   const sp=SPORTS[LIB.sp]||SPORTS[0], ar=sp.areas[LIB.ar]||sp.areas[0], full=d.crit.length>=MAX_CRIT&&!d.crit.some(critBlank);
@@ -3895,7 +3922,7 @@ const rbItems=u=>[...u.crit.flatMap(c=>[c,...c.subs]),u.gp];
 const RB={open:false,unit:null,draft:{},src:'',files:[],text:'',status:'idle',msg:'',notes:'',extra:[],ctl:null,busyFiles:false,saving:false};
 function openRb(id,keep){if(id&&!UNIT[id])return; id=id||null; if(RB.ctl)RB.ctl.abort(); const cur=rbFor(id);
   Object.assign(RB,{open:true,unit:id,draft:cur?clone(cur.r):{},src:cur?cur.src:'',files:keep?RB.files:[],text:keep?RB.text:'',status:'idle',msg:'',notes:'',extra:[],ctl:null,busyFiles:false,saving:false,auto:false});
-  ui.tab='units'; render(); const el=$('#rb-h'); if(el){el.scrollIntoView({block:'start'});el.focus()} announce(id?'Rubric for '+UNIT[id].name:'Load a rubric')}
+  UN.form=false; ui.tab='units'; render(); const el=$('#rb-h'); if(el){el.scrollIntoView({block:'start'});el.focus()} announce(id?'Rubric for '+UNIT[id].name:'Load a rubric')}
 function closeRb(){if(RB.ctl)RB.ctl.abort(); const id=RB.unit; Object.assign(RB,{open:false,unit:null,draft:{},files:[],text:'',extra:[],notes:'',msg:'',status:'idle'}); pendingFocus=id?`[data-act="rbOpen"][data-id="${id}"]`:null; render()}
 function rbPanel(){
   if(!RB.open||!unitsCol) return '';
@@ -4033,14 +4060,14 @@ async function writeUnits(owner,patch){
 async function saveUnit(){
   if(!unitsCol||unitSaving)return;
   const d=unitDraft, name=txt(d.name,80);
-  if(!name){toast('Give the unit a name first.');$('#uf-name')?.focus();return}
+  if(!name){toast('Give the unit a name first.');$('#uf-name,#uf-name-sel')?.focus();return}
   const lad=s=>String(s||'').split(/[,;\n]/).map(x=>txt(x,24)).filter(Boolean).slice(0,4);
   const crit=d.crit.map(c=>{const o={id:c.id,name:txt(c.name,80)||txt(c.s,80),s:txt(c.s,24)||txt(c.name,24),desc:txt(c.desc,400)};
     if(c.sp)o.sp=txt(c.sp,40); if(c.ar)o.ar=txt(c.ar,40);
     const sub=(c.sub||[]).map(x=>({id:x.id,name:txt(x.name,60),lad:lad(x.lad)})).filter(x=>x.name);
     if(sub.length)o.sub=sub; else{const l=lad(c.lad); if(l.length)o.lad=l}
     return o}).filter(c=>c.name);
-  if(!crit.length){toast('Add at least one success criterion.');$('#uf-cn-0')?.focus();return}
+  if(!crit.length){toast('Add at least one success criterion.');$('#uf-cn-0,#uf-cn-0-sel')?.focus();return}
   const id=d.id||CU_PRE+uid().toLowerCase().replace(/[^a-z0-9]/g,'');
   const mine=isObj(customDocs[myId])&&isObj(customDocs[myId].u)?customDocs[myId].u:{};
   if(d.id&&!mine[id]){toast('Only the teacher who made this unit can edit it. Use Copy as new instead.');return}
@@ -4057,7 +4084,7 @@ async function saveUnit(){
   unitSaving=true;render();
   const ovRow=d.ov?cleanOv(d.ov):null;
   try{await writeUnits(myId,{u:{[id]:doc},...(ovRow?{ov:{[id]:{...ovRow,at:Date.now()}}}:{})});
-    unitDraft=blankUnit();pendingFocus=`[data-act="ufEdit"][data-id="${id}"]`;
+    unitDraft=blankUnit();UN.form=false;pendingFocus=`[data-act="ufEdit"][data-id="${id}"]`;
     ui.uGrade=doc.grade;toast(`${name} ${d.id?'updated':'created'} for ${gradeName(doc.grade)}`);announce(`${name} saved`)}
   catch(e){toast(writeErr(e))}
   finally{unitSaving=false;render()}}
@@ -4138,7 +4165,7 @@ V.addEventListener('click',e=>{
   if(['score','fill','adScore','adLp','adSup','focusScore','splitScore','focusFill','cycle','gridFill','beh','behFill','tag','absent','smStart'].includes(a)&&offDay(c,ui.date)){toast('No PE lesson is saved for this day. Tap “The lesson happened after all” to mark it.');render();return}
   switch(a){
     case 'goto': ui.tab=b.dataset.tab; render(); window.scrollTo({top:0}); break;
-    case 'ufGrade': readUnitForm(); unitDraft.grade=+b.dataset.g; render(); break;
+    case 'ufGrade': readUnitForm(); unitDraft.grade=+b.dataset.g; CL.ufg=false; pendingFocus='[data-clbox="ufg"]>summary'; render(); break;
     case 'ufAddCrit': readUnitForm(); if(unitDraft.crit.length<MAX_CRIT){unitDraft.crit.push(blankCrit(nextCritId()));pendingFocus='#uf-cn-'+(unitDraft.crit.length-1)} render(); break;
     case 'ufAddSub':{readUnitForm(); const cr=unitDraft.crit[+b.dataset.i]; if(!cr) break; const fr=[...SUB_IDS].find(l=>!cr.sub.some(x=>x.id===cr.id+l));
       if(cr.sub.length<MAX_SUB&&fr){if(!cr.sub.length&&cr.lad.trim()){cr.sub.push({id:cr.id+fr,name:'',lad:cr.lad});cr.lad=''}else cr.sub.push({id:cr.id+fr,name:'',lad:''}); pendingFocus=`#uf-sn-${b.dataset.i}-${cr.sub.length-1}`} render(); break}
@@ -4158,10 +4185,10 @@ V.addEventListener('click',e=>{
     case 'rbDelete': deleteRb(); break;
     case 'ufRmCrit': readUnitForm(); if(unitDraft.crit.length>1&&!unitDraft.saved.includes(unitDraft.crit[+b.dataset.i]?.id)) unitDraft.crit.splice(+b.dataset.i,1); render(); break;
     case 'uCur':{const v=b.dataset.v;if(!CURR[v])break;ui.uCur=v;saveUI();if(!unitDraft.id){readUnitForm();unitDraft.cur=v;unitDraft.lp={};unitDraft.atl={}}if(POI.open&&POI.status!=='saving')POI.cur=v;render();announce('Curriculum for new units: '+CURR[v].name);break}
-    case 'ufNew': unitDraft=blankUnit(); render(); $('#uf-name')?.focus(); break;
-    case 'ufEdit':{const u=UNIT[b.dataset.id]; if(!u||!u.custom||u.by!==myId) break; unitDraft=draftFrom(u); render(); $('#uf-name')?.focus(); break}
-    case 'ufDup':{const u=UNIT[b.dataset.id]; if(!u) break; unitDraft=draftFrom(u); unitDraft.id=null; unitDraft.saved=[]; unitDraft.name=u.name+' (copy)'; unitDraft.grade=gradeOf(u); render(); $('#uf-name')?.focus(); break}
-    case 'uGrade': ui.uGrade=+b.dataset.g; saveUI(); render(); break;
+    case 'ufNew': unitDraft=blankUnit(); unitDraft.grade=isGrade(ui.uGrade)?+ui.uGrade:(S.classes[ui.cls]?+S.classes[ui.cls].grade:3); ufGo(); break;
+    case 'ufEdit':{const u=UNIT[b.dataset.id]; if(!u||!u.custom||u.by!==myId) break; unitDraft=draftFrom(u); ufGo(); break}
+    case 'ufDup':{const u=UNIT[b.dataset.id]; if(!u) break; unitDraft=draftFrom(u); unitDraft.id=null; unitDraft.saved=[]; unitDraft.name=u.name+' (copy)'; unitDraft.grade=gradeOf(u); ufGo(); break}
+    case 'uGrade': ui.uGrade=+b.dataset.g; CL.ug=false; pendingFocus='[data-clbox="ug"]>summary'; saveUI(); render(); break;
     case 'poiOpen':POI.cur=CURR[ui.uCur]?ui.uCur:'ib'; resetPoi(true); POI.grades=[isGrade(ui.uGrade)?+ui.uGrade:(S.classes[ui.cls]?+S.classes[ui.cls].grade:3)]; render(); $('#poi-h')?.scrollIntoView({block:'nearest'}); announce('Load a POI'); break;
     case 'poiClose': resetPoi(false); pendingFocus='[data-act="poiOpen"]'; render(); break;
     case 'poiReset': {const keep=POI.grades; resetPoi(true); POI.grades=keep; render(); break}
@@ -4178,10 +4205,13 @@ V.addEventListener('click',e=>{
     case 'poiSave': savePoi(); break;
     case 'poiEdit': {const f=POI.found[+b.dataset.v]; if(!f) break; const u=f.u;
       unitDraft={id:null,saved:[],cur:u.cur||'ib',grade:u.grade,name:u.name,key:u.key||'',str:u.str||'',crit:u.crit.map(c=>({...blankCrit(c.id),name:c.name,s:c.s,desc:c.desc})),lp:Object.fromEntries(u.lp),atl:Object.fromEntries(u.atl),ov:f.ov||null,src:f.ov?f.ov.src:''};
-      f.checked=false; f.edited=true; render(); $('#uf-name')?.focus(); announce(`${u.name} opened in the unit form`); break}
-    case 'ufNewFor': ui.uGrade=+b.dataset.g; ui.tab='units'; unitDraft=blankUnit(); render(); window.scrollTo({top:0}); $('#uf-name')?.focus(); announce(`New ${gradeName(ui.uGrade)} unit`); break;
+      f.checked=false; f.edited=true; ufGo(); announce(`${u.name} opened in the unit form`); break}
+    case 'ufNewFor': ui.uGrade=+b.dataset.g; ui.tab='units'; unitDraft=blankUnit(); ufGo(); announce(`New ${gradeName(ui.uGrade)} unit`); break;
     case 'ufTick': readUnitForm(); pendingFocus='#'+CSS.escape(b.id); render(); break;
-    case 'ufCancel': unitDraft=blankUnit(); render(); break;
+    case 'ufCancel': unitDraft=blankUnit(); UN.form=false; pendingFocus='[data-act="ufNew"]'; render(); window.scrollTo({top:0}); break;
+    case 'ufBack': readUnitForm(); UN.form=false; pendingFocus='[data-act="ufGoOn"],[data-act="ufNew"]'; render(); window.scrollTo({top:0}); break;
+    case 'ufGoOn': ufGo(); break;
+    case 'uMore': {const k='u:'+b.dataset.id; CL[k]=!CL[k]; pendingFocus=`[data-act="uMore"][data-id="${b.dataset.id}"]`; render(); break}
     case 'ufSave': readUnitForm(); saveUnit(); break;
     case 'ufArchive': setArchived(b.dataset.id,true); break;
     case 'ufRestore': setArchived(b.dataset.id,false); break;
@@ -4556,6 +4586,9 @@ add(ZH,{"Levels":"水平","Goal":"目标","Reports":"报告","Previous student":
 {const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};
 add(FR,{"Remove student":"Retirer l’élève","Change":"Modifier","Pathway":"Parcours"});
 add(ZH,{"Remove student":"移除学生","Change":"更改","Pathway":"个性化路径"})}
+{const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};
+add(FR,{"Change grade":"Changer de niveau","More":"Plus","Chosen":"Choisis","Your grades":"Vos niveaux","Archived units":"Unités archivées","Key concepts and strands":"Concepts clés et volets","Continue:":"Continuer :","← All units":"← Toutes les unités","Specific skills":"Habiletés précises","Specific skills (optional)":"Habiletés précises (facultatif)","Units made here appear in Assess, Gradebook and Progress for classes of that grade.":"Les unités créées ici apparaissent dans Évaluer, Carnet de notes et Progrès pour les classes de ce niveau.","Units made here, by hand or from a POI, are shared with all PE teachers using this app and appear in Assess, Gradebook and Progress for classes of that grade.":"Les unités créées ici, à la main ou à partir d’un POI, sont partagées avec tous les enseignants d’ÉP qui utilisent l’application et apparaissent dans Évaluer, Carnet de notes et Progrès pour les classes de ce niveau."});
+add(ZH,{"Change grade":"更改年级","More":"更多","Chosen":"已选","Your grades":"你的年级","Archived units":"已归档单元","Key concepts and strands":"核心概念与领域","Continue:":"继续：","← All units":"← 所有单元","Specific skills":"具体技能","Specific skills (optional)":"具体技能（可选）","Units made here appear in Assess, Gradebook and Progress for classes of that grade.":"在这里创建的单元会出现在该年级班级的评估、成绩册和进展页面。","Units made here, by hand or from a POI, are shared with all PE teachers using this app and appear in Assess, Gradebook and Progress for classes of that grade.":"在这里手动或从 POI 创建的单元会与使用本应用的所有体育教师共享，并出现在该年级班级的评估、成绩册和进展页面。"})}
 const famLang=()=>LANGS.includes(ui.famLang)?ui.famLang:LANG;
 const I18N_SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','NOSCRIPT']);
 const NUMRX=/\d+(?:\.\d+)?/g;
