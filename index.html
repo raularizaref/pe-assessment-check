@@ -786,6 +786,30 @@ html:lang(fr) .bh2 .lv{gap:4px}
   .gb2 .gbdist .dn,.gb2 .gbdist .dist>b{display:none}.gb2 .gbdist .dist{justify-content:space-between}
   .gb2 .gb th:first-child,.gb2 .gb td:first-child{padding:4px 4px 4px 12px;min-width:100px;max-width:120px}.gb2 .gb th:first-child{padding-bottom:8px}
   html:lang(fr) .gb2 .seg.gbview{grid-template-columns:repeat(2,minmax(0,1fr))}.gb2 .gbdl .btn{width:100%}}
+
+/* Progress, in the same style as Assess */
+.chartbox svg.chn{min-width:0;max-width:440px;margin-inline:auto}
+.pg2 .asbar .toolbar{grid-template-columns:minmax(0,360px)}
+.pgpick{display:flex;gap:4px;align-items:center;min-width:0}
+.pgstep{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}.pgstep:disabled{opacity:.3;cursor:default}
+.pg2 .pick{flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:4px 2px;margin:0;scrollbar-width:none;position:relative}
+.pg2 .pick button{flex:none;min-height:44px;padding:8px 12px;gap:8px;font-size:14px;border:1px solid var(--field-line);border-radius:999px}
+.pg2 .pick button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none}.pg2 .pick .sw{width:12px;height:12px;border-radius:4px}
+.pg2 .seg.gbview{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.pg2 .panel{margin:0!important;padding:16px;gap:16px;border-width:1px}.pg2 .panel h3{font-size:20px!important}.pg2 .hero h3{font-size:24px!important}
+.pg2 .hero{align-items:center;gap:8px 24px}.pg2 .big-lv{gap:12px}.pg2 .big-lv .dot{font-size:20px}
+.pg2 .eyebrow{font-size:12px!important;letter-spacing:.04em;text-transform:none}
+.pg2 .trend,.pg2 .obs,.pg2 .big-lv span:not(.dot),.pg2 .lede,.pg2 .hint,.pg2 .tagcount span,.pg2 .poinote{font-size:14px!important}
+.pg2 .bhlink{justify-self:start}.pg2 .panel>.bhlink{margin-block:-8px}
+.pg2 .hist{gap:24px}.pg2 .hist h4,.pg2 h4{font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.pg2 .hrow{gap:4px 16px;padding:8px 0;border-bottom-width:1px}.pg2 .hrow .seq .dot{font-size:12px;min-width:24px;height:24px}
+.pg2 .rcard textarea,.pg2 textarea{font-size:16px}.pg2 .rcard .field>span *{font-size:12px}.pg2 .family{border-width:1px;padding:16px;font-size:16px}
+.pg2 .abslist li{padding:8px 12px}.pg2 .smpill,.pg2 .smpill b{font-size:14px}.pg2 .adseq .dot sub{font-size:12px}.pg2 .adseq .dot{gap:2px}.pg2 .tag{font-size:12px}.pg2 .empty{border-width:1px;padding:24px 16px}
+@media (max-width:640px){.pg2 .asbar .toolbar{grid-template-columns:minmax(0,1fr)}.pgpick{margin-inline:-12px}
+  .pg2 .seg.gbview button{font-size:14px}.pg2 .row-actions .btn{flex:1 1 auto}
+  html:lang(fr) .pg2 .seg.gbview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.pg2 .hrow{grid-template-columns:minmax(0,1fr) auto 40px}.pg2 .hrow .seq{grid-column:auto;order:0;max-width:112px;justify-content:flex-end}.pg2 .hrow .trend{text-align:right}
+  .pg2 .hrow .seq:has(.none){max-width:none}}
 </style>
 
 <header class="top">
@@ -2135,12 +2159,12 @@ function render(){
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===ui.tab));
   if(!acct){v.innerHTML=`<div class="empty"><span class="eyebrow">One moment</span><h3>Loading your classes</h3><p>Opening the classes saved in this browser.</p></div>`;setHdr();return}
   try{
-    ensureSel(); saveUI();
+    ensureSel(); saveUI(); CHN=innerWidth<=480;
     v.innerHTML=(PECHECK_STORE.keeps?'':practiceBand())+retentionBanner()+(['classes','gradebook'].includes(ui.tab)?backupNudge():'')+({assess:rAssess,behavior:rBehavior,classes:rClasses,gradebook:rGradebook,progress:rProgress,units:rUnits}[ui.tab]||rAssess)();
-    applyFilter(); restoreFocus();
+    CHN=false; applyFilter(); pgReveal(); restoreFocus();
     if(anc){holdAnchor(anc,ancTop);requestAnimationFrame(()=>holdAnchor(anc,null))}
   }catch(err){
-    console.error(err);
+    CHN=false; console.error(err);
     v.innerHTML=`<div class="empty"><span class="eyebrow">Something went wrong</span><h3>This screen couldn\u2019t load</h3><p>Your marks are safe. Try another tab, or download a backup to keep a copy while this gets fixed.</p><div class="row-actions"><button class="btn primary" data-act="backup">Download backup</button><button class="btn" data-act="goto" data-tab="classes">Open Classes</button></div></div>`;
   }
   setHdr();
@@ -2194,7 +2218,9 @@ function noUnitsCard(c){const g=gradeName(c.grade);
   return `<div class="empty"><span class="eyebrow">${esc(g)}</span><h3>No ${esc(g)} units yet</h3><p>Marks are recorded against a unit's success criteria, so ${esc(g)} needs a unit first. Make one in the Units tab. You can still record behavior and attendance in the Behavior tab.</p><div class="row-actions">${acct&&acct!=='local'?`<button class="btn primary" data-act="ufNewFor" data-g="${+c.grade}">Create a ${esc(g)} unit</button>`:''}<button class="btn" data-act="goto" data-tab="behavior">Open Behavior</button></div></div>`}
 /* Assess layout: one line for the class, unit and date; what to mark; then the students. Everything used once a lesson
    sits behind Lesson tools, and the criterion's description and levels behind Details. AS remembers what is open. */
-const AS={ctx:false,tools:false,more:false,path:false,scale:false,gbinfo:false,gbdl:false};
+const AS={ctx:false,tools:false,more:false,path:false,scale:false,gbinfo:false,gbdl:false,pginfo:false};
+const PG={v:'lv'};   // open part of the Progress screen; stays the same from student to student
+let CHN=false;       // true while a screen is drawn on a phone: graphs are drawn to fit it
 const icoChev='<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function asTop(c,u){
   const off=!!offDay(c,ui.date), slots=ttSlots().length, fin=finNote(c), nx=u2Next(c,ui.unit), k=nx?finCount(c,ui.unit):null, finUp=!!nx&&(!!finOf(c,ui.unit)||(k.of>0&&k.n===k.of)), finNow=finUp&&!finOf(c,ui.unit);
@@ -2489,7 +2515,7 @@ function exportBehavior(c,strip){
 
 function chartSVG(obs,labels,abs){
   abs=abs||[]; const lane=abs.length?34:0;
-  const wide=labels?Object.values(labels).some(s=>s.length>11):LANG==='fr', W=680,L=wide?140:96,R=20,T=8,step=56,bandBottom=T+4*step,H=bandBottom+lane+30;
+  const wide=labels?Object.values(labels).some(s=>s.length>11):LANG==='fr', W=CHN?296:680,L=CHN?(wide?116:86):wide?140:96,R=CHN?14:20,T=8,step=CHN?44:56,bandBottom=T+4*step,H=bandBottom+lane+30;
   const dates=[...new Set([...obs.map(o=>o.date),...abs])].sort();
   const n=dates.length;
   const xi=i=>n===1?(L+(W-L-R)/2):L+i*(W-L-R)/(n-1);
@@ -2505,12 +2531,12 @@ function chartSVG(obs,labels,abs){
     g+=`<text x="${L-10}" y="${ly+4}" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--muted)">Absent</text>`;
     abs.forEach(d=>{const i=dates.indexOf(d);g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${ly-10}" style="stroke:var(--abs)" stroke-dasharray="2 4" opacity=".6"/><rect x="${x(i)-11}" y="${ly-10}" width="22" height="20" rx="5" style="fill:var(--abs)"><title>${fmtDay(d)}: absent</title></rect><text x="${x(i)}" y="${ly+4.5}" text-anchor="middle" font-size="12" font-weight="800" style="fill:#FFFFFF">A</text>`})}
   // individual marks
-  avg.forEach(a=>{const same={};a.os.forEach(o=>{same[o.n]=(same[o.n]||0)+1;const j=same[o.n]-1, m=a.os.filter(q=>q.n===o.n).length;const off=(j-(m-1)/2)*Math.min(7,36/m);g+=`<circle cx="${x(a.i)+off}" cy="${y(o.n)}" r="4" style="fill:var(--lv-${o.lv.toLowerCase()})" opacity=".5"><title>${fmtDate(o.date)} · ${esc(o.title||((critOf(o.unit,o.crit)?.name||'')+': '+LV[o.lv].name))}</title></circle>`})});
+  avg.forEach(a=>{const same={};a.os.forEach(o=>{same[o.n]=(same[o.n]||0)+1;const j=same[o.n]-1, m=a.os.filter(q=>q.n===o.n).length;const off=(j-(m-1)/2)*Math.min(7,(CHN&&n>1?Math.min(36,(W-L-R)/(n-1)*.6):36)/m);g+=`<circle cx="${x(a.i)+off}" cy="${y(o.n)}" r="4" style="fill:var(--lv-${o.lv.toLowerCase()})" opacity=".5"><title>${fmtDate(o.date)} · ${esc(o.title||((critOf(o.unit,o.crit)?.name||'')+': '+LV[o.lv].name))}</title></circle>`})});
   if(n>1) g+=`<polyline fill="none" style="stroke:var(--ink)" stroke-width="2.5" stroke-linejoin="round" points="${avg.map(a=>`${x(a.i)},${y(a.v)}`).join(' ')}"/>`;
   avg.forEach((a,k)=>{const last=k===avg.length-1;g+=`<circle cx="${x(a.i)}" cy="${y(a.v)}" r="${last?7:5}" style="fill:${last?'var(--tape)':'var(--surface)'};stroke:var(--ink)" stroke-width="2.5"><title>${fmtDate(a.d)} · average ${a.v.toFixed(1)}</title></circle>`});
-  const every=Math.ceil(n/8);
-  dates.forEach((d,i)=>{if(i%every===0||i===n-1)g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="12" style="fill:var(--muted)">${fmtDate(d)}</text>`});
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Level over time">${g}</svg>`;
+  const every=Math.ceil(n/(CHN?Math.floor((W-L-R)/48):8));
+  dates.forEach((d,i)=>{if(CHN?(n-1-i)%every===0:i%every===0||i===n-1)g+=`<text x="${CHN&&n>1&&i===n-1?W-1:x(i)}" y="${H-10}" text-anchor="${CHN&&n>1&&i===n-1?'end':'middle'}" font-size="12" style="fill:var(--muted)">${fmtDate(d)}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Level over time"${CHN?' class="chn"':''}>${g}</svg>`;
 }
 function historyHTML(c,st,all){
   const units=UNITS.filter(u=>all.some(o=>o.unit===u.id));
@@ -2620,32 +2646,42 @@ function rProgress(){
   const st=studs.find(s=>s.id===ui.pgSid);
   const pick=studs.map(s=>{const cl=currentLevel(c,s.id), last=cl?cl.k:null;
     return `<button data-act="pickStudent" data-sid="${s.id}" aria-pressed="${s.id===ui.pgSid}"><span class="sw" style="background:${last?`var(--lv-${last.toLowerCase()})`:'var(--line)'}"></span>${esc(s.name)}</button>`}).join('');
-  let detail='';
+  let lv='', rp='';
   if(st){
     const all=observations(c,st.id); const obs=all.filter(o=>o.kind==='sc');
-    if(isAd(c,st.id)){const fam=familySummary(c,st,famLang());detail=adProgress(c,st)+famPanel(c,st,fam,true)+rcPanel(c,st)}
-    else if(!obs.length) detail=all.length?`<div class="empty"><h3>No Big 3 marks yet for ${esc(st.name)}</h3><p>${esc(st.name)} has ${all.length} ${GC(c)[1].short} or ${GC(c)[2].short} mark${all.length>1?'s':''}. The progress graph builds from the Big 3 success criteria.</p>${historyHTML(c,st,all)}</div>`:`<div class="empty"><h3>No marks yet for ${esc(st.name)}</h3><p>Assess this class and the progress graph will build itself.</p><button class="btn primary" data-act="goto" data-tab="assess">Go to Assess</button></div>`;
+    if(isAd(c,st.id)){const fam=familySummary(c,st,famLang());lv=adProgress(c,st);rp=famPanel(c,st,fam,true)+rcPanel(c,st)}
+    else if(!obs.length){rp='<div class="empty"><p>Reports are written from the Big 3 marks, so this student needs some first.</p></div>'; lv=all.length?`<div class="empty"><h3>No Big 3 marks yet for ${esc(st.name)}</h3><p>${esc(st.name)} has ${all.length} ${GC(c)[1].short} or ${GC(c)[2].short} mark${all.length>1?'s':''}. The progress graph builds from the Big 3 success criteria.</p>${historyHTML(c,st,all)}</div>`:`<div class="empty"><h3>No marks yet for ${esc(st.name)}</h3><p>Assess this class and the progress graph will build itself.</p><button class="btn primary" data-act="goto" data-tab="assess">Go to Assess</button></div>`}
     else{
       const recent=obs.slice(-5); const avg=recent.reduce((a,o)=>a+o.n,0)/recent.length; const cl=currentLevel(c,st.id,obs), k=cl?cl.k:NUM2K[Math.min(4,Math.max(1,Math.round(avg)))];
       const early=obs.slice(0,Math.min(5,obs.length)); const eavg=early.reduce((a,o)=>a+o.n,0)/early.length; const delta=avg-eavg;
       const absent=absentDays(c,st.id); const absL=absentDates(c,st.id);
       const units=UNITS.filter(u=>obs.some(o=>o.unit===u.id));
       const fam=familySummary(c,st,famLang());
-      detail=`<div class="panel">
-        <div class="hero"><div><span class="eyebrow">${esc(c.name)} · ${gradeName(c.grade)}</span><h3>${esc(st.name)}</h3></div>
+      lv=`<div class="panel">
+        <div class="hero"><div><h3>${esc(st.name)}</h3></div>
           <div class="big-lv"><span class="dot ${k}">${k}</span><div><b>${LV[k].name}</b><br><span class="obs" style="color:var(--muted);font-size:13px">${cl?`${esc(UNIT[cl.unit]?.short||'Unit')} unit level, as in the Gradebook`:`Average of last ${recent.length} marks`} · ${obs.length} marks total${absent?` · ${absent} absent`:''}</span></div></div>
           <div class="trend" style="color:${delta>0.15?'var(--lv-p-ink)':delta<-0.15?'var(--lv-b-ink)':'var(--muted)'}">${obs.length<6?'Trend builds after 6 marks':delta>0.15?`▲ Up ${delta.toFixed(1)} levels since the start`:delta<-0.15?`▼ Down ${Math.abs(delta).toFixed(1)} levels since the start`:'● Steady since the start'}</div></div>
         <div class="chartbox">${chartSVG(obs,null,absL)}</div>
-        <p class="obs" style="margin:0;color:var(--muted);font-size:13px">Built from the Big 3 success criteria. Line: average level per lesson. Faint dots: each mark. Red dot: most recent lesson.${absL.length?' Grey A along the bottom: absent that day.':''}</p>
+        <button class="bhlink" data-act="asOpen" data-k="pginfo" aria-expanded="${AS.pginfo}"><span>How to read this graph</span>${icoChev}</button>
+        ${AS.pginfo?`<p class="asmeta">Built from the Big 3 success criteria. Line: average level per lesson. Faint dots: each mark. Red dot: most recent lesson.${absL.length?' Grey A along the bottom: absent that day.':''}</p>`:''}
       </div>
-      <div class="panel" style="margin-top:14px"><h3>Criterion history</h3>${historyHTML(c,st,all)}</div>
-      ${famPanel(c,st,fam)}${rcPanel(c,st)}`;
+      <div class="panel" style="margin-top:14px"><h3>Criterion history</h3>${historyHTML(c,st,all)}</div>`;
+      rp=famPanel(c,st,fam)+rcPanel(c,st);
     }
   }
-  return `<h2 class="sec">Progress</h2><p class="lede">Pick a student to see their levels over time.</p>
-  <div class="toolbar"><label class="field"><span>Class</span><select id="pg-class" data-ch="pgCls">${classOptions(ui.pgCls)}</select></label></div>
-  <div class="pick" style="margin-bottom:16px">${pick||'<p class="lede">No students in this class yet.</p>'}</div>${detail}${st&&!isAd(c,st.id)?plPanel(c,st):''}${st?behPanel(c,st)+attendPanel(c,st):''}`;
+  const goal=st&&!isAd(c,st.id)?plPanel(c,st):'', at=studs.indexOf(st);
+  const tabs=[['lv','Levels'],['bh','Behavior'],...(goal?[['gl','Goal']]:[]),['rp','Reports']], v=tabs.some(t=>t[0]===PG.v)?PG.v:'lv';
+  const step=(d,l,r)=>{const n=studs[at+d];return `<button class="pgstep" data-act="pickStudent" data-step="${d}" data-sid="${n?n.id:''}" aria-label="${l}" ${n?'':'disabled'}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${r}"/></svg></button>`};
+  return `<div class="as2 gb2 pg2"><h2 class="sr-only">Progress</h2>
+  <div class="asbar"><button class="asctx" data-act="asOpen" data-k="ctx" aria-expanded="${AS.ctx}" aria-controls="pg-ctx"><span class="asctxt"><b data-noi18n>${esc(c.name)}</b><span class="asmeta">${gradeName(c.grade)}</span></span>${icoChev}</button>
+    <div class="toolbar${AS.ctx?' open':''}" id="pg-ctx"><label class="field"><span>Class</span><select id="pg-class" data-ch="pgCls">${classOptions(ui.pgCls)}</select></label></div></div>
+  ${st?`<div class="pgpick">${step(-1,'Previous student','M15 5l-7 7 7 7')}<div class="pick" role="group" aria-label="Student">${pick}</div>${step(1,'Next student','M9 5l7 7-7 7')}</div>
+  <div class="seg gbview" role="group" aria-label="Section" style="--n:${tabs.length}">${tabs.map(([k,l])=>`<button data-act="pgView" data-v="${k}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>
+  ${v==='bh'?behPanel(c,st)+attendPanel(c,st):v==='gl'?goal:v==='rp'?rp:lv}`:'<p class="hint">No students in this class yet.</p>'}</div>`;
 }
+/* keep the chosen student in view in the row of names */
+function pgReveal(){const b=$('.pg2 .pick [aria-pressed="true"]');if(!b)return;const r=b.parentElement;r.scrollLeft=b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)/2}
+matchMedia('(max-width:480px)').addEventListener('change',()=>{if(['progress','behavior'].includes(ui.tab)&&!/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement?.tagName||''))render()});
 function attendPanel(c,st){const h=attendPanel_x(c,st),o=offList(c);if(!o.length)return h;
   return h.replace(/<\/div>$/,`<h4 class="offh">Lessons that didn’t happen</h4><p class="lede" style="margin:0">The whole class missed these PE lessons, so nobody has marks for them.</p>
     <ul class="abslist">${o.map(x=>{const w=weekOf(x.date);return `<li><span class="dot A" aria-hidden="true">–</span><div class="absb"><div class="absr"><b>${fmtDay(x.date)}</b>${w?`<span class="obs">Week ${w}</span>`:''}</div><div class="abst"><span class="absg">${OFF_R[x.r][0]}</span></div>${x.n?`<span class="absn" data-noi18n>${esc(x.n)}</span>`:''}</div></li>`}).join('')}</ul></div>`)}
@@ -4220,7 +4256,8 @@ V.addEventListener('click',e=>{
         if(typed!==st.name.trim().toLowerCase()){toast('The name didn\u2019t match. Nothing was erased.');return}
         eraseStudent(cc.id,st.id); render(); toast(`${st.name}\u2019s records were erased`)},true); break;}
     case 'openStudent': ui.pgCls=b.dataset.id; ui.pgSid=b.dataset.sid; ui.tab='progress'; render(); window.scrollTo({top:0}); break;
-    case 'pickStudent': ui.pgSid=b.dataset.sid; render(); break;
+    case 'pickStudent': ui.pgSid=b.dataset.sid; pendingFocus=b.dataset.step?`.pgstep[data-step="${b.dataset.step}"]:not(:disabled)`:`.pick [data-sid="${ui.pgSid}"]`; render(); if(b.dataset.step) announce(nameOf(S.classes[ui.pgCls],ui.pgSid)); break;
+    case 'pgView': PG.v=b.dataset.v; pendingFocus=`[data-act="pgView"][data-v="${PG.v}"]`; render(); break;
     case 'gbView': ui.gbView=b.dataset.v; render(); break;
     case 'amode': ui.amode=b.dataset.v; render(); break;
     case 'asOpen':{const k=b.dataset.k;if(!Object.hasOwn(AS,k))break;AS[k]=!AS[k];pendingFocus=`[data-act="asOpen"][data-k="${k}"]`;render();break}
@@ -4486,6 +4523,9 @@ FRN["Too many tries. Wait # seconds."]="Trop d’essais. Attendez # secondes.";Z
 {const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};
 add(FR,{"How levels work":"Comprendre les niveaux","Unit levels":"Niveaux de l’unité","Unit 2 combined":"Unité 2 combinée","Typical":"Habituel","Last 6 lessons":"6 derniers cours","Top tags":"Étiquettes fréquentes","Lessons":"Cours","abs":"abs.","Section":"Section","Typical behavior is the average of the last five lessons. Tags show what comes up most often.":"Le comportement habituel est la moyenne des cinq derniers cours. Les étiquettes montrent ce qui revient le plus souvent."});
 add(ZH,{"How levels work":"水平说明","Unit levels":"单元水平","Unit 2 combined":"第二单元综合","Typical":"平时表现","Last 6 lessons":"最近6节课","Top tags":"常见标签","Lessons":"课次","abs":"次缺席","Section":"部分","Typical behavior is the average of the last five lessons. Tags show what comes up most often.":"平时表现是最近五节课的平均水平。标签显示最常出现的情况。"})}
+{const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};
+add(FR,{"Levels":"Niveaux","Goal":"Objectif","Reports":"Rapports","Previous student":"Élève précédent","Next student":"Élève suivant","Student":"Élève","How to read this graph":"Comment lire ce graphique","Reports are written from the Big 3 marks, so this student needs some first.":"Les rapports sont rédigés à partir des 3 grands critères; il faut donc d’abord évaluer cet élève."});
+add(ZH,{"Levels":"水平","Goal":"目标","Reports":"报告","Previous student":"上一位学生","Next student":"下一位学生","Student":"学生","How to read this graph":"如何看这张图","Reports are written from the Big 3 marks, so this student needs some first.":"报告根据三大标准的评分撰写，请先为该学生评分。"})}
 const famLang=()=>LANGS.includes(ui.famLang)?ui.famLang:LANG;
 const I18N_SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','NOSCRIPT']);
 const NUMRX=/\d+(?:\.\d+)?/g;
@@ -4544,7 +4584,7 @@ $('#langseg').addEventListener('click',e=>{const b=e.target.closest('[data-lang]
   LANG=b.dataset.lang;LS.set('pe-lang',LANG);render();setStatus();applyLang();
   announce(({en:'Switched to English',fr:'Passé au français',zh:'已切换到中文'})[LANG])});
 applyLang();
-setupLockLayer(); render(); setStatus(); connect().then(()=>armIdle());
+setupLockLayer(); render(); setStatus(); {const go=()=>connect().then(()=>armIdle());document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go,{once:true}):go()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden){e.preventDefault();closeModal()}});
 </script>
 <script>
