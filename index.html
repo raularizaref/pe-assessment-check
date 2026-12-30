@@ -767,6 +767,25 @@ html:lang(fr) .bh2 .lv{gap:4px}
 @media (max-width:640px){.bh2 .asbar .toolbar{grid-template-columns:minmax(0,1fr)}.bh2 .tagrow .eyebrow{width:100%}.bh2 .asfill .btn{width:100%}}
 @media (max-width:640px){.as2 .sb-label{flex:1 1 0}.as2 .stickybar::before{content:"";order:3;flex:1 1 100%;margin-top:-8px}}
 @media (max-width:440px){.bh2 .srow .prev .pn{display:none}}
+
+/* Gradebook, in the same style as Assess */
+.gb2 .asbar .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gb2 .seg.gbview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:640px;gap:4px;margin:0;padding:4px;border-radius:12px;background:var(--surface-2)}
+.gb2 .seg.gbview button{border:0;background:transparent;border-radius:8px;min-height:44px;font-size:14px;padding:4px 8px;line-height:1.2;color:var(--muted)}
+.gb2 .seg.gbview button[aria-pressed="true"]{background:var(--raised);color:var(--ink);box-shadow:0 1px 2px oklch(27.2% .079 265.5 / .18)}
+.gb2 .gbinfo p{font-size:14px;max-width:70ch}.gb2 .dist{gap:8px 16px}.gb2 .dist>span{gap:8px}.gb2 .gbh{font-size:20px}
+.gbdist{display:grid;gap:8px}.gb2 .row-actions{gap:8px;margin:0}
+.gb2 .tablewrap{border:1px solid var(--line);border-radius:12px}
+.gb2 .gb th{font-size:12px;letter-spacing:0;text-transform:none;line-height:1.25;white-space:normal;min-width:72px;padding:8px 4px;vertical-align:bottom}
+.gb2 .gb th small{font-size:12px;letter-spacing:0;font-weight:400;opacity:1}
+.gb2 .gb td{padding:4px;height:48px}.gb2 .gb th:first-child,.gb2 .gb td:first-child{padding-left:16px}
+.gb2 .gb td:first-child .btn{min-height:44px!important;width:100%;font-size:16px}
+.gb2 .gb td.unit .dot{font-size:14px}
+@media (max-width:640px){.gb2 .asbar .toolbar{grid-template-columns:minmax(0,1fr)}
+  .gb2 .seg.gbview button{padding:4px 2px;letter-spacing:-.01em}
+  .gb2 .gbdist .dn,.gb2 .gbdist .dist>b{display:none}.gb2 .gbdist .dist{justify-content:space-between}
+  .gb2 .gb th:first-child,.gb2 .gb td:first-child{padding:4px 4px 4px 12px;min-width:100px;max-width:120px}.gb2 .gb th:first-child{padding-bottom:8px}
+  html:lang(fr) .gb2 .seg.gbview{grid-template-columns:repeat(2,minmax(0,1fr))}.gb2 .gbdl .btn{width:100%}}
 </style>
 
 <header class="top">
@@ -2175,7 +2194,7 @@ function noUnitsCard(c){const g=gradeName(c.grade);
   return `<div class="empty"><span class="eyebrow">${esc(g)}</span><h3>No ${esc(g)} units yet</h3><p>Marks are recorded against a unit's success criteria, so ${esc(g)} needs a unit first. Make one in the Units tab. You can still record behavior and attendance in the Behavior tab.</p><div class="row-actions">${acct&&acct!=='local'?`<button class="btn primary" data-act="ufNewFor" data-g="${+c.grade}">Create a ${esc(g)} unit</button>`:''}<button class="btn" data-act="goto" data-tab="behavior">Open Behavior</button></div></div>`}
 /* Assess layout: one line for the class, unit and date; what to mark; then the students. Everything used once a lesson
    sits behind Lesson tools, and the criterion's description and levels behind Details. AS remembers what is open. */
-const AS={ctx:false,tools:false,more:false,path:false,scale:false};
+const AS={ctx:false,tools:false,more:false,path:false,scale:false,gbinfo:false,gbdl:false};
 const icoChev='<svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function asTop(c,u){
   const off=!!offDay(c,ui.date), slots=ttSlots().length, fin=finNote(c), nx=u2Next(c,ui.unit), k=nx?finCount(c,ui.unit):null, finUp=!!nx&&(!!finOf(c,ui.unit)||(k.of>0&&k.n===k.of)), finNow=finUp&&!finOf(c,ui.unit);
@@ -2410,12 +2429,12 @@ function privacyPanel(){
   </div>`;
 }
 
-function rGradebook(){const h=rGradebook_x(),c=S.classes[ui.gbCls],o=offList(c);if(!o.length)return h;
-  const i=h.indexOf('<h2 class="sec">Gradebook</h2>'),j=i<0?-1:h.indexOf('</p>',i);if(j<0)return h;
-  return h.slice(0,j+4)+`<p class="hint offgb"><b>No PE lesson:</b> ${o.map(x=>`<span class="offit"><span>${esc(fmtDay(x.date))}</span> · <span>${OFF_R[x.r][0]}</span></span>`).join(', ')}</p>`+h.slice(j+4)}
+function rGradebook(){const c=S.classes[ui.gbCls],h=rGradebook_x();if(!c)return h;const o=offList(c);
+  return `<div class="as2 gb2">${h}${o.length?`<p class="hint offgb"><b>No PE lesson:</b> ${o.map(x=>`<span class="offit"><span>${esc(fmtDay(x.date))}</span> · <span>${OFF_R[x.r][0]}</span></span>`).join(', ')}</p>`:''}</div>`}
+const GB_BEH='Typical behavior is the average of the last five lessons. Tags show what comes up most often.';
 function rGradebook_x(){
   const c=S.classes[ui.gbCls]; if(!c) return emptyState();
-  if(!ui.gbUnit) return `<h2 class="sec">Gradebook</h2><div class="toolbar"><label class="field"><span>Class</span><select id="gb-class" data-ch="gbCls">${classOptions(ui.gbCls)}</select></label></div>${noUnitsCard(c)}<h3 class="eyebrow" style="margin:18px 0 8px">Behavior</h3>${behTable(c)}<div class="panel" style="margin-top:16px"><h3>Download data</h3><div class="row-actions"><button class="btn" data-act="expBehavior">Behavior log (CSV)</button></div></div>`;
+  if(!ui.gbUnit) return `<h2 class="sr-only">Gradebook</h2><div class="toolbar"><label class="field"><span>Class</span><select id="gb-class" data-ch="gbCls">${classOptions(ui.gbCls)}</select></label></div>${noUnitsCard(c)}<h3 class="gbh">Behavior</h3><p class="hint">${GB_BEH}</p>${behTable(c)}<div class="aspanel gbdl"><h3>Download data</h3><div class="row-actions"><button class="btn" data-act="expBehavior">Behavior log (CSV)</button></div></div>`;
   const combo=ui.gbUnit==='u2'; const units=combo?u2Units(c):[ui.gbUnit]; const studs=[...c.students].sort(byName);
   const view=['sc','lp','atl'].includes(ui.gbView)?ui.gbView:'sc';
   const cols=units.flatMap(uid=>UNIT[uid].byKind[view].map(cr=>({u:uid,cr})));
@@ -2427,21 +2446,23 @@ function rGradebook_x(){
     const ul=unitLevel(c,s.id,ui.gbUnit); if(ul) dist[ul.k]++; else none++;
     const obs=c.sessions.filter(x=>units.includes(x.unit)&&critOf(x.unit,x.crit)?.kind===view&&x.scores[s.id]&&x.scores[s.id]!=='A').length;
     return `<tr><td><button class="btn ghost small" data-act="openStudent" data-sid="${s.id}" data-id="${c.id}" style="padding:0;min-height:0;font-weight:700">${esc(s.name)}</button></td>
-      ${cols.map(({u,cr})=>`<td>${dotHTML(cr.kind,latestFor(c,s.id,u,cr.id),view!=='sc')}</td>`).join('')}
-      ${view==='sc'?`${combo?units.map(uid=>`<td>${lvCell(unitLevel(c,s.id,uid))}</td>`).join(''):''}<td class="unit">${lvCell(ul)}</td>`:''}<td class="obs">${obs}</td></tr>`}).join('');
+      ${view==='sc'?`<td class="unit">${lvCell(ul)}</td>${combo?units.map(uid=>`<td>${lvCell(unitLevel(c,s.id,uid))}</td>`).join(''):''}`:''}
+      ${cols.map(({u,cr})=>`<td>${dotHTML(cr.kind,latestFor(c,s.id,u,cr.id),view!=='sc')}</td>`).join('')}<td class="obs">${obs}</td></tr>`}).join('');
   const extraCols=view==='sc'?(combo?3:1):0;
   return `
-  <h2 class="sec">Gradebook</h2><p class="lede">Each cell shows a student’s most recent level. A unit level is the average of the latest Big 3 levels, rounded.${hasU2(c)?' Unit 2 combined averages all six Big 3 criteria from both games.':''}${view==='sc'&&studs.some(s=>isAd(c,s.id))?' <span>For a student on a personalised pathway, the unit level is the pathway average, from 1 Arriving to 4 Owning It.</span>':''}</p>
-  <div class="toolbar">
-    <label class="field"><span>Class</span><select id="gb-class" data-ch="gbCls">${classOptions(ui.gbCls)}</select></label>
-    <label class="field"><span>Unit</span><select id="gb-unit" data-ch="gbUnit">${unitOptions(ui.gbUnit,true,c)}</select></label>
-  </div>
+  <h2 class="sr-only">Gradebook</h2>
+  <div class="asbar"><button class="asctx" data-act="asOpen" data-k="ctx" aria-expanded="${AS.ctx}" aria-controls="gb-ctx"><span class="asctxt"><b data-noi18n>${esc(c.name)}</b><span class="asmeta">${combo?'Unit 2 combined':esc(UNIT[ui.gbUnit].name)}</span></span>${icoChev}</button>
+    <div class="toolbar${AS.ctx?' open':''}" id="gb-ctx">
+      <label class="field"><span>Class</span><select id="gb-class" data-ch="gbCls">${classOptions(ui.gbCls)}</select></label>
+      <label class="field"><span>Unit</span><select id="gb-unit" data-ch="gbUnit">${unitOptions(ui.gbUnit,true,c)}</select></label>
+    </div></div>
   <div class="seg gbview" role="group" aria-label="Section">${(combo?GC(c):G(UNIT[ui.gbUnit])).map(g=>`<button data-act="gbView" data-v="${g.k}" aria-pressed="${ui.gbView!=='beh'&&view===g.k}">${g.short}</button>`).join('')}<button data-act="gbView" data-v="beh" aria-pressed="${ui.gbView==='beh'}">Behavior</button></div>
-  ${ui.gbView==='beh'?behTable(c):`${view==='sc'?`<div class="dist" style="margin-bottom:12px"><b>Unit levels:</b>${LEVELS.map(l=>`<span><span class="dot ${l.k}">${l.k}</span>${l.name} ${dist[l.k]}</span>`).join('')}<span><span class="dot none">–</span>No data ${none}</span>${adN?`<span><span class="dot adlv">✦</span>Personalised pathway ${adN}</span>`:''}</div>`:`<p class="lede">${view==='lp'?'Learner Profile attributes for this unit. These sit alongside the Big 3 and are not counted in the unit level.':'ATL skills for this unit. These sit alongside the Big 3 and are not counted in the unit level.'}</p>`}
-  <div class="tablewrap"><table class="gb"><thead><tr><th>Student</th>${cols.map(({u,cr})=>`<th title="${esc(UNIT[u].name)} · ${esc(cr.name)}: ${esc(cr.desc)}">${combo?`<small>${tag[u]}</small>`:''}${esc(cr.s)}</th>`).join('')}${view==='sc'?`${combo?'<th><small>Level</small>Chasing</th><th><small>Level</small>Net</th><th>Unit 2 level</th>':'<th>Unit level</th>'}`:''}<th>Marks</th></tr></thead><tbody>${rowsHtml||`<tr><td colspan="${cols.length+extraCols+2}">No students in this class yet.</td></tr>`}</tbody></table></div>`}
-  <div class="panel" style="margin-top:16px"><h3>Download data</h3>
-    <p class="lede" style="margin:0">CSV files open in Excel, Numbers and Google Sheets.</p>
-    <div class="row-actions"><button class="btn primary" data-act="expSummary">Summary · all units + behavior (CSV)</button><button class="btn" data-act="expRecords">Every mark with dates (CSV)</button><button class="btn" data-act="expBehavior">Behavior log (CSV)</button></div></div>`;
+  <div class="bhlinks"><button class="bhlink" data-act="asOpen" data-k="gbinfo" aria-expanded="${AS.gbinfo}"><span>How levels work</span>${icoChev}</button><button class="bhlink" data-act="asOpen" data-k="gbdl" aria-expanded="${AS.gbdl}"><span>Download data</span>${icoChev}</button></div>
+  ${AS.gbinfo?`<div class="aspanel gbinfo">${ui.gbView==='beh'?`<p>${GB_BEH}</p><div class="dist">${BEH.map(b=>`<span><span class="dot ${b.k}">${b.n}</span><span>${b.name}</span></span>`).join('')}</div>`:view==='sc'?`<p>Each cell shows a student’s most recent level. A unit level is the average of the latest Big 3 levels, rounded.${hasU2(c)?' Unit 2 combined averages all six Big 3 criteria from both games.':''}${studs.some(s=>isAd(c,s.id))?' <span>For a student on a personalised pathway, the unit level is the pathway average, from 1 Arriving to 4 Owning It.</span>':''}</p><div class="dist">${LEVELS.map(l=>`<span><span class="dot ${l.k}">${l.k}</span><span>${l.name}</span></span>`).join('')}</div>`:`<p>${view==='lp'?'Learner Profile attributes for this unit. These sit alongside the Big 3 and are not counted in the unit level.':'ATL skills for this unit. These sit alongside the Big 3 and are not counted in the unit level.'}</p>`}</div>`:''}
+  ${AS.gbdl?`<div class="aspanel gbdl"><p class="asmeta">CSV files open in Excel, Numbers and Google Sheets.</p>
+    <div class="row-actions"><button class="btn primary" data-act="expSummary">Summary · all units + behavior (CSV)</button><button class="btn" data-act="expRecords">Every mark with dates (CSV)</button><button class="btn" data-act="expBehavior">Behavior log (CSV)</button></div></div>`:''}
+  ${ui.gbView==='beh'?behTable(c):`${view==='sc'?`<div class="gbdist"><div class="dist"><b>Unit levels</b>${LEVELS.map(l=>`<span title="${l.name}"><span class="dot ${l.k}">${l.k}</span><span class="dn">${l.name}</span><b>${dist[l.k]}</b></span>`).join('')}${none?`<span title="No data"><span class="dot none">–</span><span class="dn">No data</span><b>${none}</b></span>`:''}${adN?`<span title="Personalised pathway"><span class="dot adlv">✦</span><span class="dn">Personalised pathway</span><b>${adN}</b></span>`:''}</div><div class="asprog" aria-hidden="true">${LEVELS.map(l=>dist[l.k]?`<span style="width:${dist[l.k]/studs.length*100}%;background:var(--lv-${l.k.toLowerCase()})"></span>`:'').join('')}</div></div>`:''}
+  <div class="tablewrap"><table class="gb"><thead><tr><th>Student</th>${view==='sc'?`${combo?`<th>Unit 2 level</th>${units.map(id=>`<th><small>Level</small>${tag[id]}</th>`).join('')}`:'<th>Unit level</th>'}`:''}${cols.map(({u,cr})=>`<th title="${esc(UNIT[u].name)} · ${esc(cr.name)}: ${esc(cr.desc)}">${combo?`<small>${tag[u]}</small>`:''}${esc(cr.s)}</th>`).join('')}<th>Marks</th></tr></thead><tbody>${rowsHtml||`<tr><td colspan="${cols.length+extraCols+2}">No students in this class yet.</td></tr>`}</tbody></table></div>`}`;
 }
 function behTable(c){
   const studs=[...c.students].sort(byName);
@@ -2451,10 +2472,9 @@ function behTable(c){
     return `<tr><td><button class="btn ghost small" data-act="openStudent" data-sid="${s.id}" data-id="${c.id}" style="padding:0;min-height:0;font-weight:700">${esc(s.name)}</button></td>
       <td class="unit">${a?`<span class="dot ${a.b.k}">${a.b.name}</span>`:'<span class="obs">No data</span>'}</td>
       <td style="text-align:left">${o.slice(-6).map(x=>`<span class="dot ${x.lv}" title="${fmtDate(x.date)}: ${esc(x.title)}">${x.n}</span>`).join(' ')||'<span class="obs">–</span>'}</td>
-      <td style="text-align:left;white-space:normal;min-width:180px">${pos.map(([t,n])=>`<span class="dot P" style="font-family:var(--f-body);font-size:12px;font-weight:700">${esc(t)} ×${n}</span>`).join(' ')} ${neg.map(([t,n])=>`<span class="dot B" style="font-family:var(--f-body);font-size:12px;font-weight:700">${esc(t)} ×${n}</span>`).join(' ')}</td>
-      <td class="obs">${o.length}${abs?` · ${abs} abs`:''}</td></tr>`}).join('');
-  return `<p class="lede">Typical behavior is the average of the last five lessons. Tags show what comes up most often.</p>
-  <div class="tablewrap"><table class="gb"><thead><tr><th>Student</th><th>Typical</th><th>Last 6 lessons</th><th>Top tags</th><th>Lessons</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No students in this class yet.</td></tr>'}</tbody></table></div>`;
+      <td style="text-align:left;white-space:normal;min-width:180px">${pos.map(([t,n])=>`<span class="dot P" style="font-family:var(--f-body);font-size:12px;font-weight:700"><span>${esc(t)}</span> ×${n}</span>`).join(' ')} ${neg.map(([t,n])=>`<span class="dot B" style="font-family:var(--f-body);font-size:12px;font-weight:700"><span>${esc(t)}</span> ×${n}</span>`).join(' ')}</td>
+      <td class="obs">${o.length}${abs?` · ${abs} <span>abs</span>`:''}</td></tr>`}).join('');
+  return `<div class="tablewrap"><table class="gb"><thead><tr><th>Student</th><th>Typical</th><th>Last 6 lessons</th><th>Top tags</th><th>Lessons</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No students in this class yet.</td></tr>'}</tbody></table></div>`;
 }
 function exportBehavior(c,strip){
   const rows=[['Class','Grade','Student','Date','Rating (1-4)','Rating',...(strip?[]:['Positive tags','Concern tags','Note'])]];
@@ -2792,7 +2812,7 @@ function adGbRow(c,s,units,span){
   const st=adStats(c,s.id,units), n=st?st.total:0;
   const sum=st&&n?`<span class="adsum">${st.goals.filter(x=>x.typ).map(x=>`<span>${esc(x.g.t)}: <span class="dot ${ADK[x.typ].c}">${ADK[x.typ].n}</span></span>`).join('')}</span>`:'<span class="obs">No marks on the pathway yet</span>';
   const avg=st&&n&&st.avg!=null?`<span class="adavg" title="Pathway average, 1 Arriving to 4 Owning It"><span class="dot ${ADK[st.overall].c}">${st.avg.toFixed(1)}</span><span class="adavgn">${ADK[st.overall].name}</span></span>`:'<span class="obs">No data</span>';
-  return `<tr class="adrow"><td><button class="btn ghost small" data-act="openStudent" data-sid="${s.id}" data-id="${c.id}" style="padding:0;min-height:0;font-weight:700">${esc(s.name)}</button></td><td colspan="${Math.max(1,span-1)}"><span class="tag adtag">Personalised pathway</span> ${sum}</td><td class="unit">${avg}</td><td class="obs">${n}</td></tr>`}
+  return `<tr class="adrow"><td><button class="btn ghost small" data-act="openStudent" data-sid="${s.id}" data-id="${c.id}" style="padding:0;min-height:0;font-weight:700">${esc(s.name)}</button></td><td class="unit">${avg}</td><td colspan="${Math.max(1,span-1)}"><span class="tag adtag">Personalised pathway</span> ${sum}</td><td class="obs">${n}</td></tr>`}
 
 /* Progress: the journey so far, each area and goal, and the tracker */
 /* Progress: the student's steps over time, all areas and goals together or one at a time */
@@ -4463,6 +4483,9 @@ FRN["Too many tries. Wait # seconds."]="Trop d’essais. Attendez # secondes.";Z
 {const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};add(FR,{"This browser is blocking storage.": "Ce navigateur bloque le stockage.", "Your classes will be lost when you close this tab. Allow site data or leave private browsing, or download a backup file.": "Vos classes seront perdues à la fermeture de cet onglet. Autorisez les données du site ou quittez la navigation privée, ou téléchargez une sauvegarde.", "Units can’t be opened right now. Reload the page to try again.": "Les unités ne peuvent pas être ouvertes pour le moment. Rechargez la page pour réessayer."});add(ZH,{"This browser is blocking storage.": "此浏览器禁止存储数据。", "Your classes will be lost when you close this tab. Allow site data or leave private browsing, or download a backup file.": "关闭此标签页后，你的班级将会丢失。请允许网站数据或退出无痕浏览，或下载备份文件。", "Units can’t be opened right now. Reload the page to try again.": "暂时无法打开单元。请重新加载页面再试。"})}
 {const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};add(FR,{"Lesson tools": "Outils du cours", "What to mark": "Quoi évaluer", "Focus list": "Liste ciblée", "One tap saves to:": "Une touche enregistre pour :", ". Use Split for a student who differs.": ". Utilisez Séparer pour un élève qui diffère.", "Split": "Séparer"});add(ZH,{"Lesson tools": "课堂工具", "What to mark": "评什么", "Focus list": "重点列表", "One tap saves to:": "点一次即保存到：", ". Use Split for a student who differs.": "。情况不同的学生请用“分开”。", "Split": "分开"})}
 {const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};add(FR,{"Include a one-line behavior summary": "Inclure un résumé du comportement en une ligne", "Sick": "Malade", "Health": "Santé", "Late, no PE kit or sick": "En retard, sans tenue d’ÉP ou malade", "In class on these days, with something to note.": "Présent en classe ces jours-là, avec une remarque.", "Include the dates for late, no PE kit and sick": "Inclure les dates des retards, des oublis de tenue d’ÉP et des jours de maladie", "One page with levels for each unit, a progress chart, PE attendance and your comment. Teacher notes, other behavior tags and the change log are never included. Edit each comment before you save.": "Une page avec les niveaux de chaque unité, un graphique des progrès, la présence en ÉP et votre commentaire. Les notes de l’enseignant, les autres étiquettes de comportement et l’historique ne sont jamais inclus. Relisez chaque commentaire avant d’enregistrer.", "One page per student with levels for each unit, a progress chart, PE attendance and your comment. Teacher notes, other behavior tags and the change log are never included. Edit each comment before you save.": "Une page par élève avec les niveaux de chaque unité, un graphique des progrès, la présence en ÉP et votre commentaire. Les notes de l’enseignant, les autres étiquettes de comportement et l’historique ne sont jamais inclus. Relisez chaque commentaire avant d’enregistrer."});add(ZH,{"Include a one-line behavior summary": "包括一行行为总结", "Sick": "生病", "Health": "健康", "Late, no PE kit or sick": "迟到、未带体育服或生病", "In class on these days, with something to note.": "这些天到课，但有需要记录的情况。", "Include the dates for late, no PE kit and sick": "包括迟到、未带体育服和生病的日期", "One page with levels for each unit, a progress chart, PE attendance and your comment. Teacher notes, other behavior tags and the change log are never included. Edit each comment before you save.": "一页报告，包含每个单元的水平、进展图、体育课出勤和您的评语。绝不包含教师备注、其他行为标签和更改记录。保存前请检查每条评语。", "One page per student with levels for each unit, a progress chart, PE attendance and your comment. Teacher notes, other behavior tags and the change log are never included. Edit each comment before you save.": "每位学生一页，包含每个单元的水平、进展图、体育课出勤和您的评语。绝不包含教师备注、其他行为标签和更改记录。保存前请检查每条评语。"})}
+{const add=(D,o)=>{for(const k in o)if(D[k]==null)D[k]=o[k]};
+add(FR,{"How levels work":"Comprendre les niveaux","Unit levels":"Niveaux de l’unité","Unit 2 combined":"Unité 2 combinée","Typical":"Habituel","Last 6 lessons":"6 derniers cours","Top tags":"Étiquettes fréquentes","Lessons":"Cours","abs":"abs.","Section":"Section","Typical behavior is the average of the last five lessons. Tags show what comes up most often.":"Le comportement habituel est la moyenne des cinq derniers cours. Les étiquettes montrent ce qui revient le plus souvent."});
+add(ZH,{"How levels work":"水平说明","Unit levels":"单元水平","Unit 2 combined":"第二单元综合","Typical":"平时表现","Last 6 lessons":"最近6节课","Top tags":"常见标签","Lessons":"课次","abs":"次缺席","Section":"部分","Typical behavior is the average of the last five lessons. Tags show what comes up most often.":"平时表现是最近五节课的平均水平。标签显示最常出现的情况。"})}
 const famLang=()=>LANGS.includes(ui.famLang)?ui.famLang:LANG;
 const I18N_SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','NOSCRIPT']);
 const NUMRX=/\d+(?:\.\d+)?/g;
